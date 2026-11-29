@@ -15,4 +15,5 @@
 
 ## 🎈 Другое
 
+* [Мои наказания](drugoe/moi-nakazaniya.md)
 * [Бейджики](drugoe/beidzhiki.md)
