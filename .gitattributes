@@ -1,2 +1,5 @@
 *.java linguist-detectable=true
 *.kt linguist-language=Kotlin
+*.vue linguist-detectable=true
+*.ts linguist-detectable=true
+*.css linguist-detectable=true
