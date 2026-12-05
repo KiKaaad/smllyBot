@@ -2,8 +2,8 @@ package com.kika.smllybot.modules.moderation.mypunishments;
 
 import com.kika.smllybot.annotations.ButtonPrefix;
 import com.kika.smllybot.annotations.ModalPrefix;
-import com.kika.smllybot.database.sql.guild.ban.BanTable;
-import com.kika.smllybot.database.sql.guild.ban.dto.BanData;
+import com.kika.database.sql.guild.ban.BanTable;
+import com.kika.database.sql.guild.ban.dto.BanData;
 import com.kika.smllybot.modules.moderation.mypunishments.ui.MyBansUI;
 import com.kika.smllybot.other.BaseCmd;
 import net.dv8tion.jda.api.components.container.Container;

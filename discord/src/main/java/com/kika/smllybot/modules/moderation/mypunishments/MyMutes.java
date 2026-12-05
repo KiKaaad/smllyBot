@@ -2,8 +2,8 @@ package com.kika.smllybot.modules.moderation.mypunishments;
 
 import com.kika.smllybot.annotations.ButtonPrefix;
 import com.kika.smllybot.annotations.ModalPrefix;
-import com.kika.smllybot.database.sql.guild.mute.MuteTable;
-import com.kika.smllybot.database.sql.guild.mute.dto.MuteData;
+import com.kika.database.sql.guild.mute.MuteTable;
+import com.kika.database.sql.guild.mute.dto.MuteData;
 import com.kika.smllybot.modules.moderation.mypunishments.ui.MyMutesUI;
 import com.kika.smllybot.other.BaseCmd;
 import net.dv8tion.jda.api.components.container.Container;

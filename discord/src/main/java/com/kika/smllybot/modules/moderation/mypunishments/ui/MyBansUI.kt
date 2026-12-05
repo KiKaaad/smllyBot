@@ -1,6 +1,6 @@
 package com.kika.smllybot.modules.moderation.mypunishments.ui
 
-import com.kika.smllybot.database.sql.guild.ban.dto.BanData
+import com.kika.database.sql.guild.ban.dto.BanData
 import com.kika.smllybot.utils.TimeUtil
 import net.dv8tion.jda.api.components.actionrow.ActionRow
 import net.dv8tion.jda.api.components.buttons.Button

@@ -1,7 +1,7 @@
 package com.kika.smllybot.modules.moderation.ban;
 
-import com.kika.smllybot.database.sql.guild.ban.BanTable;
-import com.kika.smllybot.database.sql.guild.ban.dto.BanCreateData;
+import com.kika.database.sql.guild.ban.BanTable;
+import com.kika.database.sql.guild.ban.dto.BanCreateData;
 import com.kika.smllybot.handler.ErrorThrow;
 import com.kika.smllybot.modules.moderation.TargetUser;
 import com.kika.smllybot.modules.moderation.ban.ui.BanUI;

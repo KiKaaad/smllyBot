@@ -2,10 +2,10 @@ package com.kika.smllybot.modules.moderation.mute;
 
 import com.kika.smllybot.annotations.ButtonPrefix;
 import com.kika.smllybot.annotations.ModalPrefix;
-import com.kika.smllybot.database.sql.guild.guild.GuildTable;
-import com.kika.smllybot.database.sql.guild.guild.dto.GuildData;
-import com.kika.smllybot.database.sql.guild.mute.MuteTable;
-import com.kika.smllybot.database.sql.guild.mute.dto.MuteData;
+import com.kika.database.sql.guild.guild.GuildTable;
+import com.kika.database.sql.guild.guild.dto.GuildData;
+import com.kika.database.sql.guild.mute.MuteTable;
+import com.kika.database.sql.guild.mute.dto.MuteData;
 import com.kika.smllybot.handler.ErrorThrow;
 import com.kika.smllybot.modules.moderation.mute.ui.MuteListUI;
 import com.kika.smllybot.other.BaseCmd;

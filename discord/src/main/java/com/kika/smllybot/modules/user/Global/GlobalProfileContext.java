@@ -1,8 +1,8 @@
 package com.kika.smllybot.modules.user.Global;
 
-import com.kika.smllybot.database.sql.user.bank.dto.BankAccount;
-import com.kika.smllybot.database.sql.user.privacy.dto.PrivacyAccount;
-import com.kika.smllybot.database.sql.user.users.dto.UserAccount;
+import com.kika.database.sql.user.bank.dto.BankAccount;
+import com.kika.database.sql.user.privacy.dto.PrivacyAccount;
+import com.kika.database.sql.user.users.dto.UserAccount;
 import net.dv8tion.jda.api.entities.Member;
 import net.dv8tion.jda.api.entities.User;
 

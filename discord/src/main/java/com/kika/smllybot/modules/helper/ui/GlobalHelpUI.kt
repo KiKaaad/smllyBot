@@ -44,6 +44,13 @@ class GlobalHelpUI {
                     Там вы точно все поймете!
                     """.trimIndent())
             )
+            val developer = Section.of(
+                Button.of(ButtonStyle.LINK, "https://t.me/kikaaad", "Мой разработчик >w<"),
+                TextDisplay.of("""
+                    ### Разработчик:
+                    <:kika:1577656566411173888> kikaaad | <@683345722611073059>
+                    """.trimIndent())
+            )
             val separator: ContainerChildComponent = Separator.createDivider(Separator.Spacing.SMALL)
             val userModule: ContainerChildComponent = Section.of(
                 Button.of(ButtonStyle.SECONDARY, "help:anketaAndProfile:$discordId", "➡️"),
@@ -96,6 +103,7 @@ class GlobalHelpUI {
                 add(mainInfo)
                 add(buttons)
                 add(help)
+                add(developer)
                 add(separator)
                 add(userModule)
                 add(separator)
@@ -104,8 +112,6 @@ class GlobalHelpUI {
                 add(tops)
                 add(separator)
                 add(economy)
-                add(separator)
-                add(statistic)
                 add(pagination)
             } else {
                 buildList {
@@ -113,6 +119,9 @@ class GlobalHelpUI {
                     add(mainInfo)
                     add(buttons)
                     add(help)
+                    add(developer)
+                    add(separator)
+                    add(statistic)
                     add(separator)
                     add(interactive)
                     add(separator)

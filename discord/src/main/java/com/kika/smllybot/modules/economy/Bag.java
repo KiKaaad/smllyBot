@@ -1,6 +1,6 @@
 package com.kika.smllybot.modules.economy;
 
-import com.kika.smllybot.database.sql.Repository;
+import com.kika.database.sql.Repository;
 import com.kika.smllybot.handler.ErrorThrow;
 import com.kika.smllybot.modules.economy.ui.BagUI;
 import com.kika.smllybot.other.BaseCmd;

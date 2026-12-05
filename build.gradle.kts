@@ -48,7 +48,6 @@ tasks.shadowJar {
 
 dependencies {
 //    implementation(project(":telegram"))
-    implementation(project(":discord"))
     implementation("org.flywaydb:flyway-core:13.12.0")
     implementation("org.flywaydb:flyway-database-postgresql:13.12.0")
     implementation("org.jetbrains.lets-plot:lets-plot-kotlin-jvm:4.15.0")

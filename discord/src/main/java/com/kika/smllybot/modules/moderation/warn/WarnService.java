@@ -1,7 +1,7 @@
 package com.kika.smllybot.modules.moderation.warn;
 
-import com.kika.smllybot.database.sql.guild.warn.WarnTable;
-import com.kika.smllybot.database.sql.guild.warn.dto.WarnCreateData;
+import com.kika.database.sql.guild.warn.WarnTable;
+import com.kika.database.sql.guild.warn.dto.WarnCreateData;
 import com.kika.smllybot.modules.moderation.TargetUser;
 import com.kika.smllybot.modules.moderation.warn.ui.WarnUI;
 import com.kika.smllybot.utils.TimeUtil;

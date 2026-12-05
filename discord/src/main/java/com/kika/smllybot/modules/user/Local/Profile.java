@@ -1,10 +1,10 @@
 package com.kika.smllybot.modules.user.Local;
 
-import com.kika.smllybot.database.sql.Repository;
-import com.kika.smllybot.database.sql.user.bank.dto.BankAccount;
-import com.kika.smllybot.database.sql.user.profile.dto.ProfileAccount;
-import com.kika.smllybot.database.sql.user.statistic.dto.StatisticAccount;
-import com.kika.smllybot.database.sql.user.users.dto.UserAccount;
+import com.kika.database.sql.Repository;
+import com.kika.database.sql.user.bank.dto.BankAccount;
+import com.kika.database.sql.user.profile.dto.ProfileAccount;
+import com.kika.database.sql.user.statistic.dto.StatisticAccount;
+import com.kika.database.sql.user.users.dto.UserAccount;
 import com.kika.smllybot.handler.ErrorThrow;
 import com.kika.smllybot.modules.user.Local.ui.ProfileUI;
 import com.kika.smllybot.other.BaseCmd;

@@ -1,7 +1,7 @@
 package com.kika.smllybot.modules.user.Global.ui
 
-import com.kika.smllybot.database.sql.user.statistic.StatisticTable
-import com.kika.smllybot.database.sql.user.statistic.dto.StatisticAccount
+import com.kika.database.sql.user.statistic.StatisticTable
+import com.kika.database.sql.user.statistic.dto.StatisticAccount
 import com.kika.smllybot.modules.user.Global.GlobalProfileContext
 import com.kika.smllybot.utils.NumUtil
 import com.kika.smllybot.utils.TimeUtil
@@ -13,7 +13,6 @@ import net.dv8tion.jda.api.components.section.Section
 import net.dv8tion.jda.api.components.separator.Separator
 import net.dv8tion.jda.api.components.textdisplay.TextDisplay
 import net.dv8tion.jda.api.components.thumbnail.Thumbnail
-import net.dv8tion.jda.api.requests.restaction.MessageCreateAction
 
 class GlobalProfileUI {
 

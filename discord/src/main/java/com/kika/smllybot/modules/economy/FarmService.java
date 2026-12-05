@@ -1,8 +1,8 @@
 package com.kika.smllybot.modules.economy;
 
-import com.kika.smllybot.Config;
-import com.kika.smllybot.database.sql.Repository;
-import com.kika.smllybot.database.sql.user.bank.BankTable;
+import com.kika.Config;
+import com.kika.database.sql.Repository;
+import com.kika.database.sql.user.bank.BankTable;
 import com.kika.smllybot.utils.TimeUtil;
 
 import java.util.Locale;
@@ -15,7 +15,7 @@ public class FarmService {
         int minLoss = Config.getInstance().getInt("economy.min_loss");
         int maxLoss = Config.getInstance().getInt("economy.max_loss");
         int min = Config.getInstance().getInt("economy.min");
-        int max = Config.getInstance().getInt("economy.max");
+        int max = com.kika.Config.getInstance().getInt("economy.max");
         int minMini = Config.getInstance().getInt("economy.min_mini");
         int maxMini = Config.getInstance().getInt("economy.max_mini");
         int minLarge = Config.getInstance().getInt("economy.min_large");

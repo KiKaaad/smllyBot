@@ -1,6 +1,6 @@
 package com.kika.smllybot.modules.user.Global;
 
-import com.kika.smllybot.database.sql.Repository;
+import com.kika.database.sql.Repository;
 import com.kika.smllybot.handler.ErrorThrow;
 import com.kika.smllybot.modules.user.Global.ui.GlobalProfileUI;
 import com.kika.smllybot.other.BaseCmd;

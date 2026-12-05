@@ -1,9 +1,6 @@
 package com.kika.smllybot;
 
-import com.kika.smllybot.database.sql.DatabaseManager;
-import com.kika.smllybot.database.sql.guild.ban.BanTable;
-import com.kika.smllybot.database.sql.guild.mute.MuteTable;
-import com.kika.smllybot.database.sql.guild.warn.WarnTable;
+import com.kika.Config;
 import com.kika.smllybot.listeners.*;
 import com.kika.smllybot.modules.moderation.ban.BanService;
 import com.kika.smllybot.modules.moderation.mute.MuteService;
@@ -13,6 +10,10 @@ import com.kika.smllybot.modules.ping.SlashPing;
 import com.kika.smllybot.schedule.BanScheduler;
 import com.kika.smllybot.schedule.MuteScheduler;
 import com.kika.smllybot.schedule.StarsScheduler;
+import com.kika.database.sql.DatabaseManager;
+import com.kika.database.sql.guild.ban.BanTable;
+import com.kika.database.sql.guild.mute.MuteTable;
+import com.kika.database.sql.guild.warn.WarnTable;
 import net.dv8tion.jda.api.JDA;
 import net.dv8tion.jda.api.JDABuilder;
 import net.dv8tion.jda.api.JDAInfo;
@@ -41,6 +42,9 @@ public class Main implements EventListener {
     public static List<String> PREFIXES;
     public static final String VERSION = "🫵 v0.9.0-beta (28.11.2026)";
     public static final String OWNER = "<@683345722611073059>";
+
+    public static long USERS;
+    public static long GUILDS;
 
     static void main() throws InterruptedException {
         Config.getInstance().load();
@@ -124,8 +128,11 @@ public class Main implements EventListener {
             var jdaShardTotal = JDA.ShardInfo.SINGLE.getShardTotal();
             var botName = event.getJDA().getSelfUser().getAsTag();
             var botId = event.getJDA().getSelfUser().getId();
-            var serversCount = ((ReadyEvent) event).getGuildTotalCount();
+            var guildsCount = ((ReadyEvent) event).getGuildTotalCount();
             var userCount = event.getJDA().getUserCache().stream().count();
+
+            USERS = userCount;
+            GUILDS = guildsCount;
 
             log.info("""
                     \nИнформация JDA:
@@ -141,7 +148,7 @@ public class Main implements EventListener {
                     💀 Пользователей: {}
                     ✅ Успешно запущено
                     """, jdaVersion, jdaGithub, String.join("][", PREFIXES),
-                    VERSION, botName, botId, jdaShardTotal, serversCount, userCount);
+                    VERSION, botName, botId, jdaShardTotal, guildsCount, userCount);
         }
     }
 

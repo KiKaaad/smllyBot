@@ -1,7 +1,7 @@
 package com.kika.smllybot.schedule;
 
-import com.kika.smllybot.database.sql.guild.ban.BanTable;
-import com.kika.smllybot.database.sql.guild.ban.dto.BanData;
+import com.kika.database.sql.guild.ban.BanTable;
+import com.kika.database.sql.guild.ban.dto.BanData;
 import net.dv8tion.jda.api.JDA;
 import net.dv8tion.jda.api.entities.Guild;
 import org.slf4j.Logger;

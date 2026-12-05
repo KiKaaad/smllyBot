@@ -1,6 +1,6 @@
 package com.kika.smllybot.modules.moderation.warn.ui
 
-import com.kika.smllybot.database.sql.guild.warn.dto.WarnCreateData
+import com.kika.database.sql.guild.warn.dto.WarnCreateData
 import com.kika.smllybot.utils.TimeUtil
 import net.dv8tion.jda.api.components.container.Container
 import net.dv8tion.jda.api.components.container.ContainerChildComponent
