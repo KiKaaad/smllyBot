@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+:root {
+  --font-main: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, monospace;
+}
+
+body {
+  font-family: var(--font-main);
+  font-style: normal;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-style: normal;
+}
