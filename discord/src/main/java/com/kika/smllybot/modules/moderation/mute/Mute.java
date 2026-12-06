@@ -72,7 +72,8 @@ public class Mute extends BaseCmd {
             UserSnowflake user = event.getOptionsByName("юзер").getFirst().getAsUser();
             Long duration = event.getOptionsByName("время").getFirst().getAsLong();
             String unit = event.getOptionsByName("интервал").getFirst().getAsString();
-            String reason = event.getOptionsByName("причина").getFirst().getAsString();
+            String reason = null;
+            if (!event.getOptionsByName("причина").isEmpty()) reason = event.getOptionsByName("причина").getFirst().getAsString();
 
             TargetUser targetUser = new TargetUser(user, duration, unit, reason);
 
