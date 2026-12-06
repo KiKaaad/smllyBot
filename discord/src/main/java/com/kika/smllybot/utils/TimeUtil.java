@@ -104,11 +104,11 @@ public class TimeUtil {
         return switch (type.toLowerCase().trim()) {
             case "год", "года", "лет", "г", "л" -> now.plusYears(rawTime);
             case "месяц", "месяца", "месяцев", "мес" -> now.plusMonths(rawTime);
-            case "неделю", "недели", "недель", "нед" -> now.plusWeeks(rawTime);
+            case "неделя", "неделю", "недели", "недель", "нед" -> now.plusWeeks(rawTime);
             case "дни", "день", "дня", "дней", "д" -> now.plusDays(rawTime);
             case "часы", "час", "часа", "часов", "ч" -> now.plusHours(rawTime);
-            case "минуту", "минуты", "минут", "м" -> now.plusMinutes(rawTime);
-            case "секунду", "секунды", "секунд", "с" -> now.plusSeconds(rawTime);
+            case "минута", "минуту", "минуты", "минут", "м" -> now.plusMinutes(rawTime);
+            case "секунда", "секунду", "секунды", "секунд", "с" -> now.plusSeconds(rawTime);
             default -> null;
         };
     }
