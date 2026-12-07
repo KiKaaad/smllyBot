@@ -14,6 +14,7 @@ import com.kika.database.sql.DatabaseManager;
 import com.kika.database.sql.guild.ban.BanTable;
 import com.kika.database.sql.guild.mute.MuteTable;
 import com.kika.database.sql.guild.warn.WarnTable;
+import com.kika.smllybot.schedule.StatusScheduler;
 import net.dv8tion.jda.api.JDA;
 import net.dv8tion.jda.api.JDABuilder;
 import net.dv8tion.jda.api.JDAInfo;
@@ -40,11 +41,8 @@ public class Main implements EventListener {
 
     private static final Logger log = LoggerFactory.getLogger(Main.class);
     public static List<String> PREFIXES;
-    public static final String VERSION = "🫵 v0.9.0-beta (28.11.2026)";
+    public static final String VERSION = "🫵 v0.9.1-beta (WIP)";
     public static final String OWNER = "<@683345722611073059>";
-
-    public static long USERS;
-    public static long GUILDS;
 
     static void main() throws InterruptedException {
         Config.getInstance().load();
@@ -116,6 +114,10 @@ public class Main implements EventListener {
         banScheduler.start();
         muteScheduler.start();
 
+
+        String statusUrl = Config.getInstance().getString("status.URL");
+        if (!statusUrl.equals("https://example.com")) StatusScheduler.start();
+
         // Регистрация слеш команд
         SlashCommandRegister.registerCommands(jda);
     }
@@ -130,9 +132,6 @@ public class Main implements EventListener {
             var botId = event.getJDA().getSelfUser().getId();
             var guildsCount = ((ReadyEvent) event).getGuildTotalCount();
             var userCount = event.getJDA().getUserCache().stream().count();
-
-            USERS = userCount;
-            GUILDS = guildsCount;
 
             log.info("""
                     \nИнформация JDA:

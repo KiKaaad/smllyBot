@@ -6,8 +6,8 @@ plugins {
     id("com.gradleup.shadow") version "9.6.1"
 }
 
-group = "kikaaad.smlly"
-version = "0.9.0-release"
+group = "com.kika"
+version = "0.9.1-beta"
 
 java {
     toolchain {
@@ -17,12 +17,6 @@ java {
 
 repositories {
     mavenCentral()
-}
-
-tasks.jar {
-    manifest {
-        attributes["Main-Class"] = "com.kika.smllybot.Main"
-    }
 }
 
 tasks.processResources {
@@ -47,7 +41,6 @@ tasks.shadowJar {
 }
 
 dependencies {
-//    implementation(project(":telegram"))
     implementation("org.flywaydb:flyway-core:13.12.0")
     implementation("org.flywaydb:flyway-database-postgresql:13.12.0")
     implementation("org.jetbrains.lets-plot:lets-plot-kotlin-jvm:4.15.0")

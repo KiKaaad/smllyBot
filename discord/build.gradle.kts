@@ -1,13 +1,15 @@
+import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     "java-library"
     java
     kotlin("jvm") version "2.4.20"
+    id("com.gradleup.shadow") version "9.6.1"
 }
 
-group = "kikaaad.smlly"
-version = "0.8.1-beta"
+group = "com.kika"
+version = "0.9.1-beta"
 
 java {
     toolchain {
@@ -17,6 +19,12 @@ java {
 
 repositories {
     mavenCentral()
+}
+
+tasks.named<ShadowJar>("shadowJar") {
+    manifest {
+        attributes["Main-Class"] = "com.kika.smllybot.Main"
+    }
 }
 
 tasks.jar {
@@ -38,6 +46,13 @@ tasks.withType<KotlinCompile> {
     compilerOptions {
         freeCompilerArgs.add("-java-parameters")
     }
+}
+
+tasks.shadowJar {
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
+    archiveBaseName.set("smllybot")
+    archiveClassifier.set("")
+    mergeServiceFiles()
 }
 
 dependencies {
