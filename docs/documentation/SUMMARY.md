@@ -17,3 +17,7 @@
 
 * [Мои наказания](drugoe/moi-nakazaniya.md)
 * [Бейджики](drugoe/beidzhiki.md)
+
+## <i class="fa-book">:book:</i> Политики и условия
+
+* [Политика конфиденциальности](politiki-i-usloviya/politika-konfidencialnosti.md)
