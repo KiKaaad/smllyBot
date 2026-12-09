@@ -20,6 +20,8 @@
     "vue-router": "^5.4.0"
   },
   "devDependencies": {
+    "@iconify-json/solar": "^1.2.18",
+    "@nuxt/devtools": "^4.3.0",
     "vite-tsconfig-paths": "^6.1.1"
   }
 }
