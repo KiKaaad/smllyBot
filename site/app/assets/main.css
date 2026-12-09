@@ -3,6 +3,7 @@
 :root {
   --font-main: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', Consolas, monospace;
+  --font-en-serif: 'Bree Serif';
 }
 
 body {
@@ -13,4 +14,14 @@ body {
 .mono {
   font-family: var(--font-mono);
   font-style: normal;
+}
+
+.en-serif {
+  font-family: var(--font-en-serif);
+  font-style: normal;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #17130e #0c0a09;
 }
