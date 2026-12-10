@@ -55,7 +55,7 @@ class FirstJoinUI {
             val separator: ContainerChildComponent = Separator.createDivider(Separator.Spacing.SMALL)
             val button = ActionRow.of(
                 Button.of(ButtonStyle.LINK, "https://discord.gg/3JSz5fEeee", "🛟 Сервер поддержки"),
-                Button.of(ButtonStyle.LINK, "https://t.me/smaaaly", "✈️ Телеграм канал"),
+                Button.of(ButtonStyle.LINK, "https://t.me/smllyyou", "✈️ Телеграм канал"),
                 Button.of(ButtonStyle.LINK, "https://t.me/kikaaad", "❤️ Разработчик >w<")
             )
 

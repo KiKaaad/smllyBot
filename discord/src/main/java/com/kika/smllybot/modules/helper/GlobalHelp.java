@@ -9,6 +9,7 @@ import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEve
 import net.dv8tion.jda.api.events.interaction.component.ButtonInteractionEvent;
 import net.dv8tion.jda.api.events.message.MessageReceivedEvent;
 
+import java.util.List;
 import java.util.Set;
 
 public class GlobalHelp extends BaseCmd {
@@ -21,13 +22,13 @@ public class GlobalHelp extends BaseCmd {
     public Container execute(MessageReceivedEvent event, String raw, String args) {
 
         if (args.isEmpty()) {
-            Container response = GlobalHelpUI.defaultHelp(event.getAuthor().getIdLong(), 1);
+            List<Container> response = GlobalHelpUI.defaultHelp(event.getAuthor().getIdLong(), 1);
 
             event.getChannel().sendMessageComponents(response)
                     .useComponentsV2(true)
                     .queue();
 
-            return response;
+            return null;
         }
 
         String[] parts = args.trim().split("\\s+");
@@ -94,7 +95,7 @@ public class GlobalHelp extends BaseCmd {
                 }
             }
         } else {
-            Container response = GlobalHelpUI.defaultHelp(event.getUser().getIdLong(), 1);
+            List<Container> response = GlobalHelpUI.defaultHelp(event.getUser().getIdLong(), 1);
 
             event.deferReply().queue();
             event.getHook().sendMessageComponents(response).useComponentsV2(true).queue();

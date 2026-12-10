@@ -1,7 +1,7 @@
 package com.kika.smllybot.modules.moderation
 
 import com.kika.smllybot.handler.ErrorThrow
-import com.kika.smllybot.utils.SendComponents
+import com.kika.smllybot.utils.Responser
 import net.dv8tion.jda.api.entities.UserSnowflake
 import net.dv8tion.jda.api.events.message.MessageReceivedEvent
 
@@ -32,7 +32,7 @@ class Typification {
         try {
             duration?.toLong()
         } catch (e: NumberFormatException) {
-            SendComponents.sendTo15(event, ErrorThrow.notNumber(e.message))
+            Responser.sendTo15(event, ErrorThrow.notNumber(e.message))
             return TargetUser(UserSnowflake.fromId(0), null, null, null)
         }
 
@@ -53,7 +53,7 @@ class Typification {
         try {
             duration?.toLong()
         } catch (e: NumberFormatException) {
-            SendComponents.sendTo15(event, ErrorThrow.notNumber(e.message))
+            Responser.sendTo15(event, ErrorThrow.notNumber(e.message))
             return TargetUser(UserSnowflake.fromId(0), null, null, null)
         }
 

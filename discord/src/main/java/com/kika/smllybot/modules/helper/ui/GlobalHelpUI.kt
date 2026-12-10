@@ -21,7 +21,7 @@ class GlobalHelpUI {
         """.trimIndent())
 
         @JvmStatic
-        fun defaultHelp(discordId: Long, page: Int): Container {
+        fun defaultHelp(discordId: Long, page: Int): List<Container> {
 
             val header: ContainerChildComponent = TextDisplay.of("# \\ℹ️ Справочная информация")
             val mainInfo: ContainerChildComponent = TextDisplay.of(
@@ -30,7 +30,7 @@ class GlobalHelpUI {
                 На сервере поддержки также можно предложить свои идеи для бота.
                 """.trimIndent()
             )
-            val buttons: ContainerChildComponent = ActionRow.of(
+            val buttons = ActionRow.of(
                 Button.of(ButtonStyle.LINK, "https://discord.gg/3JSz5fEeee", "🛟 Сервер поддержки"),
                 Button.of(ButtonStyle.LINK, "https://github.com/KiKaaad/smllyBot", "🐈‍⬛ Гитхаб"),
                 Button.of(ButtonStyle.LINK, "https://github.com/KiKaaad/smllyBot/issues", "🐞 Нашел ошибку"),
@@ -52,34 +52,34 @@ class GlobalHelpUI {
                     <:kika:1577656566411173888> kikaaad | <@683345722611073059>
                     """.trimIndent())
             )
-            val separator: ContainerChildComponent = Separator.createDivider(Separator.Spacing.SMALL)
-            val userModule: ContainerChildComponent = Section.of(
+            val separator = Separator.createDivider(Separator.Spacing.SMALL)
+            val userModule = Section.of(
                 Button.of(ButtonStyle.SECONDARY, "help:anketaAndProfile:$discordId", "➡️"),
                 TextDisplay.of("## \\👤 Профили & Анкеты"),
                 TextDisplay
                     .of("### Анкеты и профили описывают конкретного юзера, которую пользователь указал у себя в профиле.")
             )
-            val moderationModule: ContainerChildComponent = Section.of(
+            val moderationModule = Section.of(
                 Button.of(ButtonStyle.SECONDARY, "help:moderation:$discordId", "➡️"),
                 TextDisplay.of("## \\🛡️ Модерация \\🅱️"),
                 TextDisplay.of("### Позволяет модерировать дискорд-сервер и держать его в чистоте и порядке")
             )
-            val tops: ContainerChildComponent = Section.of(
+            val tops = Section.of(
                 Button.of(ButtonStyle.SECONDARY, "help:tops:$discordId", "➡️"),
                 TextDisplay.of("## \\🏆 Топы"),
                 TextDisplay.of("### Топы позволяют посмотреть лидирующих пользователей или гильдии по каким-либо параметрам.")
             )
-            val economy: ContainerChildComponent = Section.of(
+            val economy = Section.of(
                 Button.of(ButtonStyle.SECONDARY, "help:economy:$discordId", "➡️"),
                 TextDisplay.of("## \\🏦 Экономика"),
                 TextDisplay.of("### Экономика бота позволяет зарабатывать ирис-коины, обменивать их на ириски и зарабатывать звездность (репутацию)")
             )
-            val statistic: ContainerChildComponent = Section.of(
+            val statistic = Section.of(
                 Button.of(ButtonStyle.SECONDARY, "help:statistic:$discordId", "➡️"),
                 TextDisplay.of("## \\📊 Статистика"),
                 TextDisplay.of("### Показывает статистику бота, гильдии, пользователя: Чарты участников, сообщений и другого")
             )
-            val interactive: ContainerChildComponent = Section.of(
+            val interactive = Section.of(
                 Button.of(ButtonStyle.SECONDARY, "help:interactive:$discordId", "➡️"),
                 TextDisplay.of("## \\🥰 Интерактивные, рп-команды"),
                 TextDisplay.of("### Позволяют взаимодействовать с другими пользователями путем ответа на его сообщение определенном командой")
@@ -89,7 +89,7 @@ class GlobalHelpUI {
                 TextDisplay.of("## \\🏰 Команды гильдии"),
                 TextDisplay.of("### Информация о гильдии и большая настройка бота под локальные задачи сервера")
             )
-            val others: ContainerChildComponent = Section.of(
+            val others = Section.of(
                 Button.of(ButtonStyle.SECONDARY, "help:other:$discordId", "➡️"),
                 TextDisplay.of("## \\❔ Другое"),
                 TextDisplay.of("### Все команды, что не поддаются описаниям категорий выше")
@@ -102,7 +102,6 @@ class GlobalHelpUI {
             val page1 = if (page == 1) buildList {
                 add(header)
                 add(mainInfo)
-                add(buttons)
                 add(help)
                 add(developer)
                 add(separator)
@@ -118,7 +117,6 @@ class GlobalHelpUI {
                 buildList {
                     add(header)
                     add(mainInfo)
-                    add(buttons)
                     add(help)
                     add(developer)
                     add(separator)
@@ -133,7 +131,7 @@ class GlobalHelpUI {
                 }
             }
 
-            return Container.of(page1)
+            return listOf(Container.of(page1), Container.of(buttons))
         }
 
         @JvmStatic
