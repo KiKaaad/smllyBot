@@ -4,7 +4,7 @@ import com.kika.database.sql.Repository;
 import com.kika.smllybot.handler.ErrorThrow;
 import com.kika.smllybot.modules.user.Global.ui.GlobalProfileUI;
 import com.kika.smllybot.other.BaseCmd;
-import com.kika.smllybot.utils.SendComponents;
+import com.kika.smllybot.utils.Responser;
 import net.dv8tion.jda.api.components.container.Container;
 import net.dv8tion.jda.api.components.container.ContainerChildComponent;
 import net.dv8tion.jda.api.components.mediagallery.MediaGallery;
@@ -44,7 +44,7 @@ public class GlobalProfile extends BaseCmd {
         if (arg.matches("\\d+")) {
             event.getJDA().retrieveUserById(arg).queue(
                     targetUser -> sendAnketaResponse(event, targetUser),
-                    throwable -> SendComponents.sendTo15(event, ErrorThrow.userNotFound(arg))
+                    throwable -> Responser.sendTo15(event, ErrorThrow.userNotFound(arg))
             );
             return null;
         }
@@ -63,7 +63,7 @@ public class GlobalProfile extends BaseCmd {
         if (!members.isEmpty()) {
             sendAnketaResponse(event, members.getFirst().getUser());
         } else {
-            SendComponents.sendTo15(event, ErrorThrow.userNotFound(arg));
+            Responser.sendTo15(event, ErrorThrow.userNotFound(arg));
         }
         return null;
     }

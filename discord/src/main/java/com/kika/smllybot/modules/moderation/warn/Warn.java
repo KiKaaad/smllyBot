@@ -6,7 +6,7 @@ import com.kika.smllybot.handler.ErrorThrow;
 import com.kika.smllybot.modules.moderation.TargetUser;
 import com.kika.smllybot.modules.moderation.Typification;
 import com.kika.smllybot.other.BaseCmd;
-import com.kika.smllybot.utils.SendComponents;
+import com.kika.smllybot.utils.Responser;
 import net.dv8tion.jda.api.Permission;
 import net.dv8tion.jda.api.components.container.Container;
 import net.dv8tion.jda.api.entities.Guild;
@@ -30,12 +30,12 @@ public class Warn extends BaseCmd {
         GuildData guildData = GuildTable.getOrCreateGuild(event.getGuild().getIdLong(), event.getGuild().getName());
 
         if (!guildData.getStaging()) {
-            SendComponents.sendTo15(event, ErrorThrow.onlyOnStaging());
+            Responser.sendTo15(event, ErrorThrow.onlyOnStaging());
             return null;
         }
 
         if (!event.getMessage().getMember().hasPermission(Permission.KICK_MEMBERS)) {
-            SendComponents.sendTo15(event, ErrorThrow.noAccessPermission(Permission.KICK_MEMBERS));
+            Responser.sendTo15(event, ErrorThrow.noAccessPermission(Permission.KICK_MEMBERS));
             return null;
         }
 
@@ -43,7 +43,7 @@ public class Warn extends BaseCmd {
         Member moderator = event.getMember();
 
         if (!guild.getSelfMember().hasPermission(Permission.BAN_MEMBERS)) {
-            SendComponents.sendTo15(event, ErrorThrow.noAccessPermissionBot(Permission.BAN_MEMBERS));
+            Responser.sendTo15(event, ErrorThrow.noAccessPermissionBot(Permission.BAN_MEMBERS));
             return null;
         }
 

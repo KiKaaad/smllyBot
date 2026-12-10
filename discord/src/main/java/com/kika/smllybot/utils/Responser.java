@@ -8,7 +8,7 @@ import net.dv8tion.jda.api.events.message.MessageReceivedEvent;
 import java.time.Duration;
 import java.util.List;
 
-public class SendComponents {
+public class Responser {
 
     public static void sendTo15(MessageReceivedEvent event, List<Container> container) {
         event.getChannel().sendMessageComponents(container).useComponentsV2(true)

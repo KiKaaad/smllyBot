@@ -4,7 +4,7 @@ import com.kika.database.sql.guild.guild.GuildTable;
 import com.kika.smllybot.handler.ErrorThrow;
 import com.kika.smllybot.modules.guild.ui.GuildPrefixUI;
 import com.kika.smllybot.other.BaseCmd;
-import com.kika.smllybot.utils.SendComponents;
+import com.kika.smllybot.utils.Responser;
 import net.dv8tion.jda.api.Permission;
 import net.dv8tion.jda.api.components.container.Container;
 import net.dv8tion.jda.api.events.message.MessageReceivedEvent;
@@ -24,7 +24,7 @@ public class GuildPrefix extends BaseCmd {
     public Container execute(MessageReceivedEvent event, String raw, String args) {
         if (!event.isFromGuild()) return null;
         if (event.getMember() == null || !event.getMember().hasPermission(Permission.ADMINISTRATOR)) {
-            SendComponents.sendTo15(event, ErrorThrow.noAccessPermission(Permission.ADMINISTRATOR));
+            Responser.sendTo15(event, ErrorThrow.noAccessPermission(Permission.ADMINISTRATOR));
 
             return null;
         }

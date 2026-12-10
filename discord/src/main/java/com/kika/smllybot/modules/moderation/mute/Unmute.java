@@ -5,7 +5,7 @@ import com.kika.database.sql.guild.guild.dto.GuildData;
 import com.kika.smllybot.handler.ErrorThrow;
 import com.kika.smllybot.modules.moderation.FindUser;
 import com.kika.smllybot.other.BaseCmd;
-import com.kika.smllybot.utils.SendComponents;
+import com.kika.smllybot.utils.Responser;
 import net.dv8tion.jda.api.Permission;
 import net.dv8tion.jda.api.components.container.Container;
 import net.dv8tion.jda.api.entities.Guild;
@@ -29,7 +29,7 @@ public class Unmute extends BaseCmd {
         if (!event.isFromGuild()) return null;
         GuildData guildData = GuildTable.getOrCreateGuild(event.getGuild().getIdLong(), event.getGuild().getName());
         if (!guildData.getStaging()) {
-            SendComponents.sendTo15(event, ErrorThrow.onlyOnStaging());
+            Responser.sendTo15(event, ErrorThrow.onlyOnStaging());
             return null;
         }
 
@@ -38,12 +38,12 @@ public class Unmute extends BaseCmd {
 
         // Проверка прав модератора и бота
         if (moderator == null || !moderator.hasPermission(Permission.MODERATE_MEMBERS)) {
-            SendComponents.sendTo15(event, ErrorThrow.noAccessPermission(Permission.MODERATE_MEMBERS));
+            Responser.sendTo15(event, ErrorThrow.noAccessPermission(Permission.MODERATE_MEMBERS));
             return null;
         }
 
         if (!guild.getSelfMember().hasPermission(Permission.MODERATE_MEMBERS)) {
-            SendComponents.sendTo15(event, ErrorThrow.noAccessPermissionBot(Permission.MODERATE_MEMBERS));
+            Responser.sendTo15(event, ErrorThrow.noAccessPermissionBot(Permission.MODERATE_MEMBERS));
             return null;
         }
 
@@ -52,7 +52,7 @@ public class Unmute extends BaseCmd {
 
         event.getGuild().retrieveMemberById(userSnowflake.getIdLong()).queue(
                 success -> muteService.unMute(event, success, moderator),
-                throwable -> SendComponents.sendTo15(event, ErrorThrow.userNotFound(userSnowflake.toString()))
+                throwable -> Responser.sendTo15(event, ErrorThrow.userNotFound(userSnowflake.toString()))
         );
 
         return null;

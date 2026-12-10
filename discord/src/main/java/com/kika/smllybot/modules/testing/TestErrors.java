@@ -3,7 +3,7 @@ package com.kika.smllybot.modules.testing;
 import com.kika.smllybot.handler.ErrorThrow;
 import com.kika.smllybot.other.BaseCmd;
 
-import com.kika.smllybot.utils.SendComponents;
+import com.kika.smllybot.utils.Responser;
 import net.dv8tion.jda.api.Permission;
 import net.dv8tion.jda.api.components.container.Container;
 import net.dv8tion.jda.api.events.message.MessageReceivedEvent;
@@ -24,11 +24,11 @@ public class TestErrors extends BaseCmd {
         String argument = arg[2];
 
         switch (argument.toLowerCase()) {
-            case "noaccesspermission" -> SendComponents.sendTo15(event, ErrorThrow.noAccessPermission(Permission.BYPASS_SLOWMODE));
-            case "usernotfound" -> SendComponents.sendTo15(event, ErrorThrow.userNotFound("kef123"));
-            case "timeoverhead" -> SendComponents.sendTo15(event, ErrorThrow.timeoutOverhead());
-            case "onlyonstaging" -> SendComponents.sendTo15(event, ErrorThrow.onlyOnStaging());
-            case "undefined" -> SendComponents.sendTo15(event, ErrorThrow.undefined("""
+            case "noaccesspermission" -> Responser.sendTo15(event, ErrorThrow.noAccessPermission(Permission.BYPASS_SLOWMODE));
+            case "usernotfound" -> Responser.sendTo15(event, ErrorThrow.userNotFound("kef123"));
+            case "timeoverhead" -> Responser.sendTo15(event, ErrorThrow.timeoutOverhead());
+            case "onlyonstaging" -> Responser.sendTo15(event, ErrorThrow.onlyOnStaging());
+            case "undefined" -> Responser.sendTo15(event, ErrorThrow.undefined("""
                     [13:42:07] [JDA MainWS-ReadThread | ERROR]: One of the EventListeners had an uncaught exception
                     java.lang.IllegalArgumentException: URL may not be null
                             at net.dv8tion.jda.internal.utils.Checks.notNull(Checks.java:89)

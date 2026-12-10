@@ -4,7 +4,7 @@ import com.kika.database.sql.Repository;
 import com.kika.smllybot.handler.ErrorThrow;
 import com.kika.smllybot.modules.economy.ui.BagUI;
 import com.kika.smllybot.other.BaseCmd;
-import com.kika.smllybot.utils.SendComponents;
+import com.kika.smllybot.utils.Responser;
 import net.dv8tion.jda.api.components.container.Container;
 import net.dv8tion.jda.api.entities.User;
 import net.dv8tion.jda.api.events.message.MessageReceivedEvent;
@@ -80,7 +80,7 @@ public class Bag extends BaseCmd {
 
     public void sendError(MessageReceivedEvent event) {
 
-        SendComponents.sendTo15(event, ErrorThrow.userNotFound(null));
+        Responser.sendTo15(event, ErrorThrow.userNotFound(null));
 
     }
 
