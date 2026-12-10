@@ -6,7 +6,7 @@ import com.kika.smllybot.handler.ErrorThrow;
 import com.kika.smllybot.modules.moderation.TargetUser;
 import com.kika.smllybot.modules.moderation.Typification;
 import com.kika.smllybot.other.BaseCmd;
-import com.kika.smllybot.utils.SendComponents;
+import com.kika.smllybot.utils.Responser;
 import net.dv8tion.jda.api.Permission;
 import net.dv8tion.jda.api.components.container.Container;
 import net.dv8tion.jda.api.entities.Guild;
@@ -18,6 +18,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.Set;
+import java.util.concurrent.TimeUnit;
 
 public class Mute extends BaseCmd {
 
@@ -35,7 +36,7 @@ public class Mute extends BaseCmd {
         if (!event.isFromGuild()) return null;
         GuildData guildData = GuildTable.getOrCreateGuild(event.getGuild().getIdLong(), event.getGuild().getName());
         if (!guildData.getStaging()) {
-            SendComponents.sendTo15(event, ErrorThrow.onlyOnStaging());
+            Responser.sendTo15(event, ErrorThrow.onlyOnStaging());
             return null;
         }
 
@@ -44,12 +45,12 @@ public class Mute extends BaseCmd {
 
         // Проверка прав модератора и бота
         if (moderator == null || !moderator.hasPermission(Permission.MODERATE_MEMBERS)) {
-            SendComponents.sendTo15(event, ErrorThrow.noAccessPermission(Permission.MODERATE_MEMBERS));
+            Responser.sendTo15(event, ErrorThrow.noAccessPermission(Permission.MODERATE_MEMBERS));
             return null;
         }
 
         if (!guild.getSelfMember().hasPermission(Permission.MODERATE_MEMBERS)) {
-            SendComponents.sendTo15(event, ErrorThrow.noAccessPermission(Permission.MODERATE_MEMBERS));
+            Responser.sendTo15(event, ErrorThrow.noAccessPermission(Permission.MODERATE_MEMBERS));
             return null;
         }
 
@@ -57,8 +58,11 @@ public class Mute extends BaseCmd {
         TargetUser targetUser = typification.find(event, args);
 
         muteService.mute(event.getGuild(), moderator, targetUser)
-                .thenAccept(containers -> {
-                    event.getChannel().sendMessageComponents(containers).useComponentsV2(true).queue();
+                .thenAccept(response -> {
+                    event.getChannel().sendMessageComponents(response.containers()).useComponentsV2(true).queue(
+                            hook -> {
+                                if (response.isError()) hook.delete().queueAfter(15, TimeUnit.SECONDS);
+                            });
                 });
 
         return null;
@@ -78,10 +82,12 @@ public class Mute extends BaseCmd {
             TargetUser targetUser = new TargetUser(user, duration, unit, reason);
 
             muteService.mute(event.getGuild(), moderator, targetUser)
-                    .thenAccept(containers -> event.getHook()
-                            .sendMessageComponents(containers)
+                    .thenAccept(response -> event.getHook()
+                            .sendMessageComponents(response.containers())
                             .useComponentsV2(true)
-                            .queue());
+                            .queue(hook -> {
+                                if (response.isError()) hook.delete().queueAfter(15, TimeUnit.SECONDS);
+                            }));
         }
     }
 

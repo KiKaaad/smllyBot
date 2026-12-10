@@ -5,7 +5,8 @@ import com.kika.database.sql.guild.mute.dto.MuteCreateData;
 import com.kika.smllybot.handler.ErrorThrow;
 import com.kika.smllybot.modules.moderation.TargetUser;
 import com.kika.smllybot.modules.moderation.mute.ui.MuteUI;
-import com.kika.smllybot.utils.SendComponents;
+import com.kika.smllybot.utils.CmdResponse;
+import com.kika.smllybot.utils.Responser;
 import com.kika.smllybot.utils.TimeUtil;
 import net.dv8tion.jda.api.components.container.Container;
 import net.dv8tion.jda.api.entities.Guild;
@@ -24,7 +25,7 @@ public class MuteService {
         this.muteTable = muteTable;
     }
 
-    protected CompletableFuture<List<Container>> mute(Guild guild, Member moderator, TargetUser targetUser) {
+    protected CompletableFuture<CmdResponse> mute(Guild guild, Member moderator, TargetUser targetUser) {
 
 //        if (!moderator.canInteract(target)) {
 //            log.error("❌ Вы не можете замутить этого пользователя: Роль пользователя выше вашей роли.");
@@ -32,6 +33,9 @@ public class MuteService {
 //        }
 
         OffsetDateTime until = TimeUtil.calculateUntil(targetUser.getDuration(), targetUser.getUnit());
+        if (until == null || until.isAfter(OffsetDateTime.now().plusDays(28))) return CompletableFuture.completedFuture(
+                CmdResponse.error(ErrorThrow.timeoutOverhead())
+        );
 
         return guild.timeoutUntil(targetUser.getUser(), until).reason(targetUser.getReason()).submit().thenApply(
                 success -> {
@@ -45,15 +49,15 @@ public class MuteService {
                     );
                     muteTable.createMute(data);
 
-                    return List.of(MuteUI.mute(targetUser.getUser().getIdLong(), moderator.getIdLong(), until, targetUser.getReason()));
-                }).exceptionally(error -> ErrorThrow.undefined(error.getMessage()));
+                    return CmdResponse.ok(List.of(MuteUI.mute(targetUser.getUser().getIdLong(), moderator.getIdLong(), until, targetUser.getReason())));
+                }).exceptionally(error -> CmdResponse.error(ErrorThrow.undefined(error.getMessage())));
     }
 
     protected void unMute(MessageReceivedEvent event, Member target, Member moderator) {
         Guild guild = event.getGuild();
 
         if (!guild.getSelfMember().canInteract(target)) {
-            SendComponents.sendTo15(event, ErrorThrow.smallPermission());
+            Responser.sendTo15(event, ErrorThrow.smallPermission());
             return;
         }
 
