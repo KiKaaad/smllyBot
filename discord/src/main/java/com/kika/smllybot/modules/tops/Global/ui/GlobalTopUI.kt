@@ -91,5 +91,18 @@ class GlobalTopUI {
 
             return Container.of(component)
         }
+
+        @JvmStatic
+        fun buildDefault(): Container {
+            val component: MutableList<ContainerChildComponent> = mutableListOf()
+
+            val header = TextDisplay.of("## \\⚠️ Глобальный топ вызван без префикса")
+            val text = TextDisplay.of("Попробуйте вызвать конкретный топ командой: `гтоп` ириски / коины")
+
+            component.add(header)
+            component.add(text)
+
+            return Container.of(component)
+        }
     }
 }

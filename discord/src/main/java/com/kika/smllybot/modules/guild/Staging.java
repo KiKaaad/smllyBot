@@ -23,12 +23,12 @@ public class Staging extends BaseCmd {
     }
 
     @Override
-    public Container execute(MessageReceivedEvent event, String raw, String args) {
-        if (!event.isFromGuild()) return null;
+    public void execute(MessageReceivedEvent event, String raw, String args) {
+        if (!event.isFromGuild()) return;
         if (event.getMember() == null || !event.getMember().hasPermission(Permission.ADMINISTRATOR)) {
             Responser.sendTo15(event, ErrorThrow.noAccessPermission(Permission.ADMINISTRATOR));
 
-            return null;
+            return;
         }
 
         Repository repo = new Repository();
@@ -42,11 +42,7 @@ public class Staging extends BaseCmd {
 
         var response = StagingUI.build(context);
 
-        event.getChannel().sendMessageComponents(response)
-                .useComponentsV2(true)
-                .queue();
-
-        return null;
+        event.getChannel().sendMessageComponents(response).useComponentsV2(true).queue();
     }
 
     @Override

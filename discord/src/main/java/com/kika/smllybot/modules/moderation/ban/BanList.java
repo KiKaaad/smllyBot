@@ -36,12 +36,12 @@ public class BanList extends BaseCmd {
     }
 
     @Override
-    public Container execute(MessageReceivedEvent event, String raw, String args) {
-        if (!event.isFromGuild()) return null;
+    public void execute(MessageReceivedEvent event, String raw, String args) {
+        if (!event.isFromGuild()) return;
         GuildData guildData = GuildTable.getOrCreateGuild(event.getGuild().getIdLong(), event.getGuild().getName());
         if (!guildData.getStaging()) {
             Responser.sendTo15(event, ErrorThrow.onlyOnStaging());
-            return null;
+            return;
         }
 
         Guild guild = event.getGuild();
@@ -50,7 +50,7 @@ public class BanList extends BaseCmd {
         // Проверка прав модератора и бота
         if (moderator == null || !moderator.hasPermission(Permission.BAN_MEMBERS)) {
             Responser.sendTo15(event, ErrorThrow.noAccessPermission(Permission.BAN_MEMBERS));
-            return null;
+            return;
         }
 
         List<BanData> banData = banTable.getBanList(guild.getIdLong());
@@ -60,8 +60,6 @@ public class BanList extends BaseCmd {
         event.getChannel().sendMessageComponents(response).useComponentsV2(true)
                 .setAllowedMentions(Collections.emptyList())
                 .queue();
-
-        return null;
     }
 
     @ButtonPrefix(prefix = "ban_list")

@@ -19,23 +19,23 @@ public class Bag extends BaseCmd {
     }
 
     @Override
-    public Container execute(MessageReceivedEvent event, String raw, String args) {
+    public void execute(MessageReceivedEvent event, String raw, String args) {
 
         String[] parts = args.trim().split("\\s+");
 
         if (event.getMessage().getReferencedMessage() != null) {
             sendBagResponse(event, event.getMessage().getReferencedMessage().getAuthor());
-            return null;
+            return;
         }
 
         if (args.isEmpty()) {
             sendBagResponse(event, event.getAuthor());
-            return null;
+            return;
         }
 
         if (!event.getMessage().getMentions().getUsers().isEmpty()) {
             sendBagResponse(event, event.getMessage().getMentions().getUsers().getFirst());
-            return null;
+            return;
         }
 
         if (args.matches("\\d+")) {
@@ -43,7 +43,7 @@ public class Bag extends BaseCmd {
                     targetUser -> sendBagResponse(event, targetUser),
                     failure -> sendError(event)
             );
-            return null;
+            return;
         }
 
         @NotNull
@@ -54,8 +54,6 @@ public class Bag extends BaseCmd {
         } else {
             sendError(event);
         }
-
-        return null;
     }
 
     public void sendBagResponse(MessageReceivedEvent event, User targetUser) {
@@ -79,9 +77,7 @@ public class Bag extends BaseCmd {
     }
 
     public void sendError(MessageReceivedEvent event) {
-
         Responser.sendTo15(event, ErrorThrow.userNotFound(null));
-
     }
 
 }

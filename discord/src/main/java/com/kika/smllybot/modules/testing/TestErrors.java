@@ -17,10 +17,10 @@ public class TestErrors extends BaseCmd {
     }
 
     @Override
-    public Container execute(MessageReceivedEvent event, String raw, String args) {
+    public void execute(MessageReceivedEvent event, String raw, String args) {
         String[] arg = raw.trim().split("\\s+");
 
-        if (arg.length < 3) return null;
+        if (arg.length < 3) return;
         String argument = arg[2];
 
         switch (argument.toLowerCase()) {
@@ -57,8 +57,6 @@ public class TestErrors extends BaseCmd {
                             at com.neovisionaries.ws.client.WebSocketThread.run(WebSocketThread.java:45)
                     """));
         }
-
-        return null;
     }
 
 }

@@ -31,17 +31,17 @@ public class Profile extends BaseCmd {
     }
 
     @Override
-    public Container execute(MessageReceivedEvent event, String raw, String args) {
-        if (event.getMember() == null) return null;
+    public void execute(MessageReceivedEvent event, String raw, String args) {
+        if (event.getMember() == null) return;
 
         if (event.getMessage().getReferencedMessage() != null) {
             sendProfileResponse(event, event.getMessage().getReferencedMessage().getAuthor());
-            return null;
+            return;
         }
 
         if (args.isBlank()) {
             sendProfileResponse(event, event.getAuthor());
-            return null;
+            return;
         }
 
         String[] parts = args.trim().split("\\h+");
@@ -51,12 +51,12 @@ public class Profile extends BaseCmd {
                     user -> sendProfileResponse(event, user),
                     throwable -> sendError(event, "### \\❌ Упс... Пользователь с таким ID не найден")
             );
-            return null;
+            return;
         }
 
         if (!event.getMessage().getMentions().getUsers().isEmpty()) {
             sendProfileResponse(event, event.getMessage().getMentions().getUsers().getLast());
-            return null;
+            return;
         }
 
         var members = event.getGuild().getMembersByName(parts[0], true);
@@ -70,8 +70,6 @@ public class Profile extends BaseCmd {
         } else {
             Responser.sendTo15(event, ErrorThrow.userNotFound(""));
         }
-
-        return null;
     }
 
     private void sendProfileResponse(MessageReceivedEvent event, User target) {

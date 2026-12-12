@@ -16,16 +16,13 @@ public class Infa extends BaseCmd {
     }
 
     @Override
-    public Container execute(MessageReceivedEvent event, String raw, String args) {
+    public void execute(MessageReceivedEvent event, String raw, String args) {
 
         var response = InfaUI.build(event.getAuthor().getEffectiveName());
 
-        event.getMessage()
-                .replyComponents(response)
+        event.getMessage().replyComponents(response)
                 .useComponentsV2(true)
                 .queue();
-
-        return null;
     }
 
     @Override

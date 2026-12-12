@@ -20,7 +20,7 @@ public class Dice extends BaseCmd {
     InputStream stream = getClass().getResourceAsStream("/images/five.gif");
 
     @Override
-    public Container execute(MessageReceivedEvent event, String raw, String args) {
+    public void execute(MessageReceivedEvent event, String raw, String args) {
 
         FileUpload upload = FileUpload.fromData(stream, "images/five.gif");
         ContainerChildComponent response = MediaGallery.of(
@@ -30,7 +30,5 @@ public class Dice extends BaseCmd {
         event.getChannel().sendMessageComponents(Container.of(response))
                 .useComponentsV2(true)
                 .queue();
-
-        return null;
     }
 }

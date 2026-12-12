@@ -27,7 +27,7 @@ public class MyBans extends BaseCmd {
     }
 
     @Override
-    public Container execute(MessageReceivedEvent event, String raw, String args) {
+    public void execute(MessageReceivedEvent event, String raw, String args) {
         long discordId = event.getAuthor().getIdLong();
 
         List<BanData> banData = banTable.getMemberBans(discordId);
@@ -35,8 +35,6 @@ public class MyBans extends BaseCmd {
         Container response = MyBansUI.build(banData, 1, discordId);
 
         event.getChannel().sendMessageComponents(response).useComponentsV2(true).queue();
-
-        return null;
     }
 
     @ButtonPrefix(prefix = "my_ban_list")

@@ -17,7 +17,7 @@ public class Privacy extends BaseCmd {
     }
 
     @Override
-    public Container execute(MessageReceivedEvent event, String raw, String args) {
+    public void execute(MessageReceivedEvent event, String raw, String args) {
 
         UsersTable.getOrCreateUser(event.getAuthor().getIdLong(), event.getAuthor().getEffectiveName());
         long discordId = event.getAuthor().getIdLong();
@@ -28,11 +28,7 @@ public class Privacy extends BaseCmd {
 
         var response = PrivacyUI.buildPrivacyUI(privacyContext);
 
-        event.getChannel().sendMessageComponents(response)
-                .useComponentsV2(true)
-                .queue();
-
-        return null;
+        event.getChannel().sendMessageComponents(response).useComponentsV2(true).queue();
     }
 
 }

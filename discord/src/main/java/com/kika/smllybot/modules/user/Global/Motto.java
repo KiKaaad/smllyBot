@@ -30,7 +30,7 @@ public class Motto extends BaseCmd {
     public Motto() { super(Set.of("+девиз", "-девиз", "motto", "девиз")); }
 
     @Override
-    public Container execute(MessageReceivedEvent event, String raw, String args) {
+    public void execute(MessageReceivedEvent event, String raw, String args) {
 
         String command = PrefixUtil.getCommandBody(raw, Main.PREFIXES).split("\\s+")[0].toLowerCase();
 
@@ -47,7 +47,7 @@ public class Motto extends BaseCmd {
                     event.getAuthor(), dbUser, "\\❌ Описание удалено", false);
 
             event.getChannel().sendMessageComponents(response).useComponentsV2(true).queue();
-            return response;
+            return;
         }
 
         // Показать девиз
@@ -57,7 +57,7 @@ public class Motto extends BaseCmd {
                     event.getAuthor(), dbUser, "Ваш текущий девиз", false);
 
             event.getChannel().sendMessageComponents(response).useComponentsV2(true).queue();
-            return response;
+            return;
         }
 
         String[] parts = raw.split("\\n+");
@@ -66,8 +66,6 @@ public class Motto extends BaseCmd {
             UsersTable.setMotto(discordId, motto);
             response(event, "\\✅ Описание обновлено");
         }
-
-        return null;
     }
 
     private void response(MessageReceivedEvent event, String title) {

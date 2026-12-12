@@ -15,7 +15,7 @@ public class Farm extends BaseCmd {
     }
 
     @Override
-    public Container execute(MessageReceivedEvent event, String raw, String args) {
+    public void execute(MessageReceivedEvent event, String raw, String args) {
         long discordId = event.getAuthor().getIdLong();
         String name = event.getAuthor().getEffectiveName();
 
@@ -24,8 +24,6 @@ public class Farm extends BaseCmd {
         Container response = FarmUI.buildFarm(context);
 
         event.getChannel().sendMessageComponents(response).useComponentsV2(true).queue();
-
-        return response;
     }
 
     @Override

@@ -27,7 +27,7 @@ public class MyMutes extends BaseCmd {
     }
 
     @Override
-    public Container execute(MessageReceivedEvent event, String raw, String args) {
+    public void execute(MessageReceivedEvent event, String raw, String args) {
         long discordId = event.getAuthor().getIdLong();
 
         List<MuteData> muteData = muteTable.getMemberMutes(discordId);
@@ -36,7 +36,7 @@ public class MyMutes extends BaseCmd {
 
         event.getChannel().sendMessageComponents(response).useComponentsV2(true).queue();
 
-        return null;
+        return;
     }
 
     @ButtonPrefix(prefix = "my_mute_list")

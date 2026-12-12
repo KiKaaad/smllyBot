@@ -24,7 +24,7 @@ public class StatisticBot extends BaseCmd {
     }
 
     @Override
-    public Container execute(MessageReceivedEvent event, String raw, String args) {
+    public void execute(MessageReceivedEvent event, String raw, String args) {
         int shardTotal = JDA.ShardInfo.SINGLE.getShardTotal();
         var jdaVersion = JDAInfo.VERSION;
         var serversCount = (long) event.getJDA().getGuilds().size();
@@ -62,7 +62,5 @@ public class StatisticBot extends BaseCmd {
                         .queue();
             }
         );
-
-        return null;
     }
 }

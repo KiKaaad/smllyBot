@@ -19,7 +19,7 @@ public class GlobalHelp extends BaseCmd {
     }
 
     @Override
-    public Container execute(MessageReceivedEvent event, String raw, String args) {
+    public void execute(MessageReceivedEvent event, String raw, String args) {
 
         if (args.isEmpty()) {
             List<Container> response = GlobalHelpUI.defaultHelp(event.getAuthor().getIdLong(), 1);
@@ -28,15 +28,13 @@ public class GlobalHelp extends BaseCmd {
                     .useComponentsV2(true)
                     .queue();
 
-            return null;
+            return;
         }
 
         String[] parts = args.trim().split("\\s+");
         String subCommand = parts[0].toLowerCase();
 
         // TODO: Добавить хелп <категория / команда>
-
-        return null;
     }
 
     @Override

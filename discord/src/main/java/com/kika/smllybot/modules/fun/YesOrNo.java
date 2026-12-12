@@ -16,13 +16,11 @@ public class YesOrNo extends BaseCmd {
     }
 
     @Override
-    public Container execute(MessageReceivedEvent event, String raw, String args) {
+    public void execute(MessageReceivedEvent event, String raw, String args) {
 
         var response = YesOrNoUI.build(event.getAuthor().getEffectiveName());
 
         event.getMessage().replyComponents(response).useComponentsV2(true).queue();
-
-        return null;
     }
 
     @Override

@@ -24,18 +24,18 @@ public class UnWarns extends BaseCmd {
     }
 
     @Override
-    public Container execute(MessageReceivedEvent event, String raw, String args) {
-        if (!event.isFromGuild()) return null;
+    public void execute(MessageReceivedEvent event, String raw, String args) {
+        if (!event.isFromGuild()) return;
 
         GuildData guildData = GuildTable.getOrCreateGuild(event.getGuild().getIdLong(), event.getGuild().getName());
         if (!guildData.getStaging()) {
             Responser.sendTo15(event, ErrorThrow.onlyOnStaging());
-            return null;
+            return;
         }
 
         if (!event.getMessage().getMember().hasPermission(Permission.KICK_MEMBERS)) {
             Responser.sendTo15(event, ErrorThrow.noAccessPermission(Permission.KICK_MEMBERS));
-            return null;
+            return;
         }
 
         Guild guild = event.getGuild();
@@ -43,15 +43,13 @@ public class UnWarns extends BaseCmd {
 
         if (!guild.getSelfMember().hasPermission(Permission.KICK_MEMBERS)) {
             Responser.sendTo15(event, ErrorThrow.noAccessPermissionBot(Permission.KICK_MEMBERS));
-            return null;
+            return;
         }
 
         FindUser findUser = new FindUser();
         UserSnowflake userSnowflake = findUser.find(event.getMessage(), args);
 
         warnService.unWarnAll(event, moderator, userSnowflake);
-
-        return null;
     }
 
 }

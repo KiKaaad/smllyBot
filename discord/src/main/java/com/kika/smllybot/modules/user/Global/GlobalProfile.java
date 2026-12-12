@@ -25,18 +25,18 @@ public class GlobalProfile extends BaseCmd {
     }
 
     @Override
-    public Container execute(MessageReceivedEvent event, String raw, String args) {
+    public void execute(MessageReceivedEvent event, String raw, String args) {
 
         String[] parts = args.trim().split("\\s+", 2);
 
         if (event.getMessage().getReferencedMessage() != null) {
             sendAnketaResponse(event, event.getMessage().getReferencedMessage().getAuthor());
-            return null;
+            return;
         }
 
         if (args.isEmpty()) {
             sendAnketaResponse(event, event.getAuthor());
-            return null;
+            return;
         }
 
         String arg = parts[0];
@@ -46,12 +46,12 @@ public class GlobalProfile extends BaseCmd {
                     targetUser -> sendAnketaResponse(event, targetUser),
                     throwable -> Responser.sendTo15(event, ErrorThrow.userNotFound(arg))
             );
-            return null;
+            return;
         }
 
         if (!event.getMessage().getMentions().getUsers().isEmpty()) {
             sendAnketaResponse(event, event.getMessage().getMentions().getUsers().getLast());
-            return null;
+            return;
         }
 
         var members = event.getGuild(). getMembersByName(arg, true);
@@ -65,7 +65,6 @@ public class GlobalProfile extends BaseCmd {
         } else {
             Responser.sendTo15(event, ErrorThrow.userNotFound(arg));
         }
-        return null;
     }
 
     private void sendAnketaResponse(MessageReceivedEvent event, User targetUser) {

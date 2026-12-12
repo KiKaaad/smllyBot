@@ -32,12 +32,12 @@ public class Mute extends BaseCmd {
     }
 
     @Override
-    public Container execute(MessageReceivedEvent event, String raw, String args) {
-        if (!event.isFromGuild()) return null;
+    public void execute(MessageReceivedEvent event, String raw, String args) {
+        if (!event.isFromGuild()) return;
         GuildData guildData = GuildTable.getOrCreateGuild(event.getGuild().getIdLong(), event.getGuild().getName());
         if (!guildData.getStaging()) {
             Responser.sendTo15(event, ErrorThrow.onlyOnStaging());
-            return null;
+            return;
         }
 
         Guild guild = event.getGuild();
@@ -46,12 +46,12 @@ public class Mute extends BaseCmd {
         // Проверка прав модератора и бота
         if (moderator == null || !moderator.hasPermission(Permission.MODERATE_MEMBERS)) {
             Responser.sendTo15(event, ErrorThrow.noAccessPermission(Permission.MODERATE_MEMBERS));
-            return null;
+            return;
         }
 
         if (!guild.getSelfMember().hasPermission(Permission.MODERATE_MEMBERS)) {
             Responser.sendTo15(event, ErrorThrow.noAccessPermission(Permission.MODERATE_MEMBERS));
-            return null;
+            return;
         }
 
         Typification typification = new Typification();
@@ -64,8 +64,6 @@ public class Mute extends BaseCmd {
                                 if (response.isError()) hook.delete().queueAfter(15, TimeUnit.SECONDS);
                             });
                 });
-
-        return null;
     }
 
     public void onSlashCommandInteraction(SlashCommandInteractionEvent event) {

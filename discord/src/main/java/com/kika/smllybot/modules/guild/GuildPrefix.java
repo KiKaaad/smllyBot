@@ -21,13 +21,14 @@ public class GuildPrefix extends BaseCmd {
     }
 
     @Override
-    public Container execute(MessageReceivedEvent event, String raw, String args) {
-        if (!event.isFromGuild()) return null;
+    public void execute(MessageReceivedEvent event, String raw, String args) {
+        if (!event.isFromGuild()) return;
+
+        // Если нет прав администратора
         if (event.getMember() == null || !event.getMember().hasPermission(Permission.ADMINISTRATOR)) {
             Responser.sendTo15(event, ErrorThrow.noAccessPermission(Permission.ADMINISTRATOR));
-
-            return null;
         }
+
         long guildId = event.getGuild().getIdLong();
 
         List<String> prefix = Arrays.stream(args.split(","))
@@ -40,8 +41,6 @@ public class GuildPrefix extends BaseCmd {
         var response = GuildPrefixUI.build(prefix);
 
         event.getChannel().sendMessageComponents(response).useComponentsV2(true).queue();
-
-        return null;
     }
 
 }

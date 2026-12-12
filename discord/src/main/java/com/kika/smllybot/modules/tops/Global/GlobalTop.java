@@ -25,7 +25,7 @@ public class GlobalTop extends BaseCmd {
     }
 
     @Override
-    public Container execute(MessageReceivedEvent event, String raw, String args) {
+    public void execute(MessageReceivedEvent event, String raw, String args) {
 
         String[] parts = raw.trim().split("\\h+", 2);
         String value = parts[1];
@@ -47,11 +47,11 @@ public class GlobalTop extends BaseCmd {
                 event.getChannel().sendMessageComponents(response).useComponentsV2(true).queue();
             }
             default -> {
-                return null;
+                var response = GlobalTopUI.buildDefault();
+
+                event.getChannel().sendMessageComponents(response).useComponentsV2(true).queue();
             }
         }
-
-        return null;
     }
 
     @ButtonPrefix(prefix = "gtop")

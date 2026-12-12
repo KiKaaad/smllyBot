@@ -19,9 +19,9 @@ public abstract class BaseFunCmd extends BaseCmd {
     }
 
     @Override
-    public Container execute(MessageReceivedEvent event, String raw, String args) {
+    public void execute(MessageReceivedEvent event, String raw, String args) {
         if (event.getMessage().getReferencedMessage() == null) {
-            return null;
+            return;
         }
         long author = event.getAuthor().getIdLong();
 
@@ -42,8 +42,6 @@ public abstract class BaseFunCmd extends BaseCmd {
         event.getMessage().replyComponents(response)
                 .useComponentsV2(true)
                 .queue();
-
-        return null;
     }
 
 }

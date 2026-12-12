@@ -14,7 +14,7 @@ public class Changelog extends BaseCmd {
     }
 
     @Override
-    public Container execute(MessageReceivedEvent event, String raw, String args) {
+    public void execute(MessageReceivedEvent event, String raw, String args) {
 
         var response = Container.of(
                 TextDisplay.of("""
@@ -60,10 +60,6 @@ public class Changelog extends BaseCmd {
                         """)
         );
 
-        event.getChannel().sendMessageComponents(response)
-                .useComponentsV2(true)
-                .queue();
-
-        return null;
+        event.getChannel().sendMessageComponents(response).useComponentsV2(true).queue();
     }
 }

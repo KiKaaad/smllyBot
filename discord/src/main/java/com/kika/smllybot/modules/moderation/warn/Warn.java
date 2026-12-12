@@ -24,19 +24,19 @@ public class Warn extends BaseCmd {
     }
 
     @Override
-    public Container execute(MessageReceivedEvent event, String raw, String args) {
-        if (!event.isFromGuild()) return null;
+    public void execute(MessageReceivedEvent event, String raw, String args) {
+        if (!event.isFromGuild()) return;
 
         GuildData guildData = GuildTable.getOrCreateGuild(event.getGuild().getIdLong(), event.getGuild().getName());
 
         if (!guildData.getStaging()) {
             Responser.sendTo15(event, ErrorThrow.onlyOnStaging());
-            return null;
+            return;
         }
 
         if (!event.getMessage().getMember().hasPermission(Permission.KICK_MEMBERS)) {
             Responser.sendTo15(event, ErrorThrow.noAccessPermission(Permission.KICK_MEMBERS));
-            return null;
+            return;
         }
 
         Guild guild = event.getGuild();
@@ -44,13 +44,11 @@ public class Warn extends BaseCmd {
 
         if (!guild.getSelfMember().hasPermission(Permission.BAN_MEMBERS)) {
             Responser.sendTo15(event, ErrorThrow.noAccessPermissionBot(Permission.BAN_MEMBERS));
-            return null;
+            return;
         }
 
         Typification typification = new Typification();
         TargetUser context = typification.find(event, args);
         warnService.warn(event, moderator, context);
-
-        return null;
     }
 }

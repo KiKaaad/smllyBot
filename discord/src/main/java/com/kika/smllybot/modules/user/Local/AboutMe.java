@@ -38,8 +38,8 @@ public class AboutMe extends BaseCmd {
     }
 
     @Override
-    public Container execute(MessageReceivedEvent event, String raw, String args) {
-        if (!event.isFromGuild()) return null;
+    public void execute(MessageReceivedEvent event, String raw, String args) {
+        if (!event.isFromGuild()) return;
 
         String command = PrefixUtil.getCommandBody(raw, Main.PREFIXES).split("\\s+")[0].toLowerCase();
         char action = command.charAt(0);
@@ -60,7 +60,7 @@ public class AboutMe extends BaseCmd {
                     .useComponentsV2(true)
                     .queue();
 
-            return response;
+            return;
         }
 
         if (args.isEmpty()) {
@@ -70,7 +70,7 @@ public class AboutMe extends BaseCmd {
             var response = AboutMeUI.buildAboutMe(context);
             event.getChannel().sendMessageComponents(response).useComponentsV2(true).queue();
 
-            return response;
+            return;
         }
 
         String[] parts = raw.split("\\n+");
@@ -85,11 +85,7 @@ public class AboutMe extends BaseCmd {
             event.getChannel().sendMessageComponents(response)
                     .useComponentsV2(true)
                     .queue();
-
-            return response;
         }
-
-        return null;
     }
 
     @ButtonPrefix(prefix = "aboutMe")

@@ -19,8 +19,8 @@ public class GuildInfo extends BaseCmd {
     }
 
     @Override
-    public Container execute(MessageReceivedEvent event, String raw, String args) {
-        if (!event.isFromGuild()) return null;
+    public void execute(MessageReceivedEvent event, String raw, String args) {
+        if (!event.isFromGuild()) return;
 
         long guildId = event.getGuild().getIdLong();
         String guildName = event.getGuild().getName();
@@ -36,8 +36,6 @@ public class GuildInfo extends BaseCmd {
                 .setAllowedMentions(EnumSet.noneOf(Message.MentionType.class))
                 .useComponentsV2(true)
                 .queue();
-
-        return response;
     }
 
     public void onSlashCommandInteraction(SlashCommandInteractionEvent event) {

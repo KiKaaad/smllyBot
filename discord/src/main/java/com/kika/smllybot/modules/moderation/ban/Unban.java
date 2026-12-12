@@ -24,12 +24,12 @@ public class Unban extends BaseCmd {
     }
 
     @Override
-    public Container execute(MessageReceivedEvent event, String raw, String args) {
-        if (!event.isFromGuild()) return null;
+    public void execute(MessageReceivedEvent event, String raw, String args) {
+        if (!event.isFromGuild()) return;
         GuildData guildData = GuildTable.getOrCreateGuild(event.getGuild().getIdLong(), event.getGuild().getName());
         if (!guildData.getStaging()) {
             Responser.sendTo15(event, ErrorThrow.onlyOnStaging());
-            return null;
+            return;
         }
 
         Guild guild = event.getGuild();
@@ -38,12 +38,12 @@ public class Unban extends BaseCmd {
         // Проверка прав модератора и бота
         if (moderator == null || !moderator.hasPermission(Permission.BAN_MEMBERS)) {
             Responser.sendTo15(event, ErrorThrow.noAccessPermission(Permission.BAN_MEMBERS));
-            return null;
+            return;
         }
 
         if (!guild.getSelfMember().hasPermission(Permission.BAN_MEMBERS)) {
             Responser.sendTo15(event, ErrorThrow.noAccessPermissionBot(Permission.BAN_MEMBERS));
-            return null;
+            return;
         }
 
         FindUser findUser = new FindUser();
@@ -53,8 +53,6 @@ public class Unban extends BaseCmd {
                 success -> banService.unban(event, success, moderator),
                 throwable -> Responser.sendTo15(event, ErrorThrow.userNotFound(userSnowflake.toString()))
         );
-
-        return null;
     }
 
 }
