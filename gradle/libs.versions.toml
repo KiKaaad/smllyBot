@@ -2,6 +2,7 @@
 # https://docs.gradle.org/current/userguide/version_catalogs.html#sec::toml-dependencies-format
 
 [versions]
+exposed = "1.6.1"
 ch-qos-logback-logback-classic = "1.6.3"
 io-github-cdimascio-dotenv-java = "3.2.0"
 net-dv8tion-jda = "6.7.0"
@@ -10,6 +11,8 @@ org-jetbrains-kotlin-kotlin-test = "2.4.20"
 org-postgresql-postgresql = "42.7.13"
 
 [libraries]
+exposed-core = { module = "org.jetbrains.exposed:exposed-core", version.ref = "exposed" }
+exposed-jdbc = { module = "org.jetbrains.exposed:exposed-jdbc", version.ref = "exposed" }
 ch-qos-logback-logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "ch-qos-logback-logback-classic" }
 io-github-cdimascio-dotenv-java = { module = "io.github.cdimascio:dotenv-java", version.ref = "io-github-cdimascio-dotenv-java" }
 net-dv8tion-jda = { module = "net.dv8tion:JDA", version.ref = "net-dv8tion-jda" }

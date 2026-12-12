@@ -24,7 +24,10 @@ dependencies {
     api("ch.qos.logback:logback-core:1.6.4")
     api("net.dv8tion:JDA:6.7.0")
 
+    implementation("org.jetbrains.exposed:exposed-kotlin-datetime:1.6.1")
     implementation(kotlin("reflect"))
+    implementation(libs.exposed.core)
+    implementation(libs.exposed.jdbc)
     implementation("org.flywaydb:flyway-core:13.12.0")
     implementation("org.flywaydb:flyway-database-postgresql:13.12.0")
     implementation("org.postgresql:postgresql:42.7.13")

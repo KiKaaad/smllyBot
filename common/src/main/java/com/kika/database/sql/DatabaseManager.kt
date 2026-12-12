@@ -4,6 +4,8 @@ import com.kika.Config
 import com.zaxxer.hikari.HikariConfig
 import com.zaxxer.hikari.HikariDataSource
 import org.flywaydb.core.Flyway
+import org.jetbrains.exposed.v1.jdbc.Database
+import org.jetbrains.exposed.v1.jdbc.transactions.TransactionManager
 import org.slf4j.LoggerFactory
 import org.springframework.jdbc.core.JdbcTemplate
 import java.sql.Connection
@@ -57,6 +59,7 @@ object DatabaseManager {
             .load()
         flyway.migrate()
 
+        TransactionManager.defaultDatabase = Database.connect(ds)
         log.info("✅ База данных инициализирована")
     }
 
