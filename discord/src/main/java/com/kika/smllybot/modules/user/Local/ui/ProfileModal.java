@@ -33,7 +33,7 @@ public class ProfileModal extends BaseCmd {
 
     public ProfileModal() { super(Set.of("profile")); }
 
-    @ButtonPrefix(prefix = "profile")
+    @ButtonPrefix("profile")
     public void onButton(@NotNull ButtonInteractionEvent event, String[] parts) {
         if (!Interaction.checkOwner(event, parts)) return;
 

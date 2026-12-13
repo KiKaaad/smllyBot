@@ -2,19 +2,20 @@ package com.kika.smllybot.modules.moderation.ban;
 
 import com.kika.database.sql.guild.guild.GuildTable;
 import com.kika.database.sql.guild.guild.dto.GuildData;
+import com.kika.smllybot.annotations.UnsafeCommand;
 import com.kika.smllybot.handler.ErrorThrow;
 import com.kika.smllybot.modules.moderation.TargetUser;
 import com.kika.smllybot.modules.moderation.Typification;
 import com.kika.smllybot.other.BaseCmd;
 import com.kika.smllybot.utils.Responser;
 import net.dv8tion.jda.api.Permission;
-import net.dv8tion.jda.api.components.container.Container;
 import net.dv8tion.jda.api.entities.Guild;
 import net.dv8tion.jda.api.entities.Member;
 import net.dv8tion.jda.api.events.message.MessageReceivedEvent;
 
 import java.util.Set;
 
+@UnsafeCommand
 public class Ban extends BaseCmd {
 
     private final BanService banService;

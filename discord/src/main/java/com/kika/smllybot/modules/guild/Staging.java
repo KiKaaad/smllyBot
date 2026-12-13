@@ -65,7 +65,7 @@ public class Staging extends BaseCmd {
         }
     }
 
-    @ButtonPrefix(prefix = "staging")
+    @ButtonPrefix("staging")
     public void onButton(ButtonInteractionEvent event, String[] args) {
         String[] parts = event.getComponentId().split(":");
         long guildId = event.getGuild().getIdLong();

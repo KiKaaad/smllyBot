@@ -41,7 +41,7 @@ public class AboutMe extends BaseCmd {
     public void execute(MessageReceivedEvent event, String raw, String args) {
         if (!event.isFromGuild()) return;
 
-        String command = PrefixUtil.getCommandBody(raw, Main.PREFIXES).split("\\s+")[0].toLowerCase();
+        String command = PrefixUtil.parse(raw, Main.PREFIXES).command().split("\\s+")[0].toLowerCase();
         char action = command.charAt(0);
 
         long guildId = event.getGuild().getIdLong();
@@ -88,7 +88,7 @@ public class AboutMe extends BaseCmd {
         }
     }
 
-    @ButtonPrefix(prefix = "aboutMe")
+    @ButtonPrefix("aboutMe")
     public void onButton(ButtonInteractionEvent event, String[] args) {
         if (!Interaction.checkOwner(event, args)) return;
 

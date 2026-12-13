@@ -2,6 +2,7 @@ package com.kika.smllybot.modules.moderation.mute;
 
 import com.kika.database.sql.guild.guild.GuildTable;
 import com.kika.database.sql.guild.guild.dto.GuildData;
+import com.kika.smllybot.annotations.UnsafeCommand;
 import com.kika.smllybot.handler.ErrorThrow;
 import com.kika.smllybot.modules.moderation.TargetUser;
 import com.kika.smllybot.modules.moderation.Typification;
@@ -20,6 +21,7 @@ import org.slf4j.LoggerFactory;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
+@UnsafeCommand
 public class Mute extends BaseCmd {
 
     private static final Logger log = LoggerFactory.getLogger(Mute.class);

@@ -100,7 +100,7 @@ public class GlobalHelp extends BaseCmd {
         }
     }
 
-    @ButtonPrefix(prefix = "help")
+    @ButtonPrefix("help")
     public void onButton(ButtonInteractionEvent event, String[] args) {
         if (!Interaction.checkOwner(event, args)) return;
         String[] componentId = event.getComponentId().split(":");

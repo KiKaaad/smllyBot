@@ -54,7 +54,7 @@ public class GlobalTop extends BaseCmd {
         }
     }
 
-    @ButtonPrefix(prefix = "gtop")
+    @ButtonPrefix("gtop")
     public void onButton(ButtonInteractionEvent event, String[] args) {
         String[] parts = event.getComponentId().split(":");
         long owner = event.getUser().getIdLong();

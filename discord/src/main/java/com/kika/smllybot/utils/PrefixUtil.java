@@ -4,7 +4,7 @@ import java.util.List;
 
 public class PrefixUtil {
 
-    public static String getCommandBody(String content, List<String> prefixes) {
+    public static ParsedCommand parse(String content, List<String> prefixes) {
         if (content == null || content.isEmpty()) return null;
 
         String match = null;
@@ -18,7 +18,12 @@ public class PrefixUtil {
         }
 
         if (match != null) {
-            return content.substring(match.length()).trim();
+            String commandBody = content.substring(match.length()).trim();
+            boolean emptyPrefix = match.isBlank();
+
+            if (commandBody.isEmpty()) return null;
+
+            return new ParsedCommand(commandBody, emptyPrefix);
         }
 
         return null;

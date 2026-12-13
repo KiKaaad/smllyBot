@@ -35,11 +35,9 @@ public class MyMutes extends BaseCmd {
         Container response = MyMutesUI.build(muteData, 1, discordId);
 
         event.getChannel().sendMessageComponents(response).useComponentsV2(true).queue();
-
-        return;
     }
 
-    @ButtonPrefix(prefix = "my_mute_list")
+    @ButtonPrefix("my_mute_list")
     public void onButton(ButtonInteractionEvent event, String[] args) {
         String[] parts = event.getComponentId().split(":");
         long owner = event.getUser().getIdLong();

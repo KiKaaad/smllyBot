@@ -7,7 +7,6 @@ import com.kika.database.sql.user.users.dto.UserAccount;
 import com.kika.smllybot.modules.user.Local.ui.CitizenshipUI;
 import com.kika.smllybot.other.BaseCmd;
 import com.kika.smllybot.utils.PrefixUtil;
-import net.dv8tion.jda.api.components.container.Container;
 import net.dv8tion.jda.api.entities.Guild;
 import net.dv8tion.jda.api.events.interaction.component.ButtonInteractionEvent;
 import net.dv8tion.jda.api.events.message.MessageReceivedEvent;
@@ -24,7 +23,7 @@ public class Citizenship extends BaseCmd {
     public void execute(MessageReceivedEvent event, String raw, String args) {
         if (!event.isFromGuild()) return;
 
-        String command = PrefixUtil.getCommandBody(raw, Main.PREFIXES).split("\\s+")[0].toLowerCase();
+        String command = PrefixUtil.parse(raw, Main.PREFIXES).command().split("\\s+")[0].toLowerCase();
         char action = command.charAt(0);
 
         Guild guild = event.getGuild();
@@ -94,7 +93,7 @@ public class Citizenship extends BaseCmd {
         }
     }
 
-    @ButtonPrefix(prefix = "citizenship")
+    @ButtonPrefix("citizenship")
     public void onButton(ButtonInteractionEvent event, String[] args) {
         long discordId = event.getUser().getIdLong();
 

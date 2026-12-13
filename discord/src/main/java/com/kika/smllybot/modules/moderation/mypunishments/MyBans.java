@@ -37,7 +37,7 @@ public class MyBans extends BaseCmd {
         event.getChannel().sendMessageComponents(response).useComponentsV2(true).queue();
     }
 
-    @ButtonPrefix(prefix = "my_ban_list")
+    @ButtonPrefix("my_ban_list")
     public void onButton(ButtonInteractionEvent event, String[] args) {
         String[] parts = event.getComponentId().split(":");
         long owner = event.getUser().getIdLong();

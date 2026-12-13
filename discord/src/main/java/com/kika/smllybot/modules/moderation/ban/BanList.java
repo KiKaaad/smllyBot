@@ -62,7 +62,7 @@ public class BanList extends BaseCmd {
                 .queue();
     }
 
-    @ButtonPrefix(prefix = "ban_list")
+    @ButtonPrefix("ban_list")
     public void onButton(ButtonInteractionEvent event, String[] args) {
         String[] parts = event.getComponentId().split(":");
         long owner = event.getUser().getIdLong();

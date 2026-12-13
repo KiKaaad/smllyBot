@@ -1,9 +1,6 @@
 package com.kika.smllybot;
 
-import com.kika.smllybot.annotations.ButtonPrefix;
-import com.kika.smllybot.annotations.ModalPrefix;
-import com.kika.smllybot.annotations.RegisteredButton;
-import com.kika.smllybot.annotations.RegisteredModal;
+import com.kika.smllybot.annotations.*;
 import com.kika.database.sql.guild.ban.BanTable;
 import com.kika.database.sql.guild.guild.GuildTable;
 import com.kika.database.sql.guild.guild.dto.GuildData;
@@ -15,10 +12,7 @@ import com.kika.smllybot.modules.economy.Farm;
 import com.kika.smllybot.modules.fun.Infa;
 import com.kika.smllybot.modules.fun.YesOrNo;
 import com.kika.smllybot.modules.fun.soft.*;
-import com.kika.smllybot.modules.guild.GuildInfo;
-import com.kika.smllybot.modules.guild.GuildPrefix;
-import com.kika.smllybot.modules.guild.GuildPrefixDelete;
-import com.kika.smllybot.modules.guild.Staging;
+import com.kika.smllybot.modules.guild.*;
 import com.kika.smllybot.modules.helper.Changelog;
 import com.kika.smllybot.modules.helper.GlobalHelp;
 import com.kika.smllybot.modules.moderation.ban.Ban;
@@ -48,6 +42,7 @@ import com.kika.smllybot.modules.user.Local.Citizenship;
 import com.kika.smllybot.modules.user.Local.Profile;
 import com.kika.smllybot.modules.user.Local.ui.ProfileModal;
 import com.kika.smllybot.other.BaseCmd;
+import com.kika.smllybot.utils.ParsedCommand;
 import com.kika.smllybot.utils.Interaction;
 import com.kika.smllybot.utils.PrefixUtil;
 import net.dv8tion.jda.api.events.interaction.ModalInteractionEvent;
@@ -70,7 +65,9 @@ import java.util.stream.Stream;
 public class Manager extends ListenerAdapter {
 
     private static final Logger log = LoggerFactory.getLogger(Manager.class);
+
     private final Map<String, BaseCmd> commands = new HashMap<>();
+    private final Map<String, BaseCmd> unsafeCommands = new HashMap<>();
     private final Map<String, RegisteredButton> button = new HashMap<>();
     private final Map<String, RegisteredModal> modal = new HashMap<>();
 
@@ -115,6 +112,7 @@ public class Manager extends ListenerAdapter {
         // Настройки гильдии
         reg(new GuildPrefix(), new GuildPrefixDelete());
         reg(new Staging());
+        reg(new GuildSettings());
 
         // Интерактивные команды
         reg(new Hug(), new Bite(), new Burn(), new Cuddle(), new Five(), new Fuck(), new Five(), new Fuckin(),
@@ -134,16 +132,20 @@ public class Manager extends ListenerAdapter {
 
     private void reg(BaseCmd... cmds) {
         for (BaseCmd cmd : cmds) {
+            boolean unsafe = cmd.getClass().isAnnotationPresent(UnsafeCommand.class);
+
             // Регистрация команд
             for (String alias : cmd.getAliases()) {
-                commands.put(alias.toLowerCase(), cmd);
+                if (unsafe) unsafeCommands.put(alias.toLowerCase(), cmd);
+                else commands.put(alias.toLowerCase(), cmd);
             }
+
             // Регистрация кнопочек
             for (Method method : cmd.getClass().getDeclaredMethods()) {
                 if (method.isAnnotationPresent(ButtonPrefix.class)) {
                     ButtonPrefix annotation = method.getAnnotation(ButtonPrefix.class);
-                    String prefix = annotation.prefix().toLowerCase();
-                    log.debug("📌 Зарегистрирована кнопка '{}' -> Метод: {} (параметров: {})",
+                    String prefix = annotation.value().toLowerCase();
+                    log.info("📌 Зарегистрирована кнопка '{}' -> Метод: {} (параметров: {})",
                             prefix, method.toGenericString(), method.getParameterCount());
                     method.setAccessible(true);
 
@@ -155,13 +157,14 @@ public class Manager extends ListenerAdapter {
                 if (method.isAnnotationPresent(ModalPrefix.class)) {
                     ModalPrefix annotation = method.getAnnotation(ModalPrefix.class);
                     String prefix = annotation.prefix().toLowerCase();
-                    log.debug("\uD83E\uDE9B Получен префикс модального окна: {}", prefix);
+                    log.info("\uD83E\uDE9B Получен префикс модального окна: {}", prefix);
                     method.setAccessible(true);
 
                     modal.put(prefix, new RegisteredModal(cmd, method));
                 }
             }
         }
+        log.info("👋 Небезопасных команд (примерно): {} | {}", unsafeCommands.size() / 2, commands.size() / 2);
     }
 
     @Override
@@ -223,10 +226,11 @@ public class Manager extends ListenerAdapter {
         }
 
         String command = event.getMessage().getContentRaw();
-        String commandBody = PrefixUtil.getCommandBody(command, prefixes);
-        if (commandBody == null || commandBody.isEmpty()) return;
 
-        String searchCommand = commandBody.trim().toLowerCase();
+        ParsedCommand commandBody = PrefixUtil.parse(command, prefixes);
+        if (commandBody == null) return;
+
+        String searchCommand = commandBody.command().trim().toLowerCase();
         BaseCmd cmd = null;
         String commandName = "";
 
@@ -245,10 +249,25 @@ public class Manager extends ListenerAdapter {
             } else {
                 break;
             }
+
+            if (!commandBody.emptyPrefix()) {
+                if (unsafeCommands.containsKey(searchCommand)) {
+                    cmd = unsafeCommands.get(searchCommand);
+                    commandName = searchCommand;
+                    break;
+                }
+
+                matcher = lastSpacePattern.matcher(searchCommand);
+                if (matcher.find()) {
+                    searchCommand = searchCommand.substring(0, matcher.start());
+                } else {
+                    break;
+                }
+            }
         }
 
         if (cmd != null) {
-            String arg = commandBody.substring(commandName.length()).stripLeading().trim();
+            String arg = commandBody.command().substring(commandName.length()).stripLeading().trim();
             cmd.execute(event, command, arg);
         }
     }

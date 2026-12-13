@@ -32,7 +32,7 @@ public class Motto extends BaseCmd {
     @Override
     public void execute(MessageReceivedEvent event, String raw, String args) {
 
-        String command = PrefixUtil.getCommandBody(raw, Main.PREFIXES).split("\\s+")[0].toLowerCase();
+        String command = PrefixUtil.parse(raw, Main.PREFIXES).command().split("\\s+")[0].toLowerCase();
 
         char action = command.charAt(0);
 
@@ -94,7 +94,7 @@ public class Motto extends BaseCmd {
         );
     }
 
-    @ButtonPrefix(prefix = "motto")
+    @ButtonPrefix("motto")
     public void onButton(ButtonInteractionEvent event, String[] args) {
         if (!Interaction.checkOwner(event, args)) return;
 

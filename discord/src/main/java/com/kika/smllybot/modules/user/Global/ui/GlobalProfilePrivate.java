@@ -31,7 +31,7 @@ public class GlobalProfilePrivate extends BaseCmd {
 
     public GlobalProfilePrivate() { super(Set.of("private")); }
 
-    @ButtonPrefix(prefix = "private")
+    @ButtonPrefix("private")
     public void onButton(@NotNull ButtonInteractionEvent event, String[] parts) {
         UserAccount user = UsersTable.getOrCreateUser(event.getUser().getIdLong(), event.getUser().getName());
         PrivacyAccount privacy = new PrivacyTable().getOrCreatePrivacy(user.getId());

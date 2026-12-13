@@ -62,7 +62,7 @@ public class MuteList extends BaseCmd {
                 .queue();
     }
 
-    @ButtonPrefix(prefix = "mute_list")
+    @ButtonPrefix("mute_list")
     public void onButton(ButtonInteractionEvent event, String[] args) {
         String[] parts = event.getComponentId().split(":");
         long owner = event.getUser().getIdLong();

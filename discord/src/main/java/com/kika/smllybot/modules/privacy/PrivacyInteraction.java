@@ -17,7 +17,7 @@ public class PrivacyInteraction extends BaseCmd {
         super(Set.of("PrivacyInteraction"));
     }
 
-    @ButtonPrefix(prefix = "PrivacyInteraction")
+    @ButtonPrefix("PrivacyInteraction")
     public void onButton(ButtonInteractionEvent event, String[] parts) {
 
         if (!Interaction.checkOwner(event, parts)) return;

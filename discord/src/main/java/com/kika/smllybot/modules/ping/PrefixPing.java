@@ -2,6 +2,7 @@ package com.kika.smllybot.modules.ping;
 
 import com.kika.smllybot.Main;
 import com.kika.smllybot.styles.component.ping.PingComponent;
+import com.kika.smllybot.utils.ParsedCommand;
 import com.kika.smllybot.utils.PrefixUtil;
 import net.dv8tion.jda.api.components.container.Container;
 import net.dv8tion.jda.api.events.message.MessageReceivedEvent;
@@ -17,10 +18,10 @@ public class PrefixPing extends ListenerAdapter {
     public void onMessageReceived(MessageReceivedEvent event) {
         if (event.getAuthor().isBot()) return;
 
-        String command = PrefixUtil.getCommandBody(event.getMessage().getContentRaw(), Main.PREFIXES);
-        if (command == null) return;
+        ParsedCommand command = PrefixUtil.parse(event.getMessage().getContentRaw(), Main.PREFIXES);
+        if (command.command() == null) return;
 
-        if (COMMANDS.contains(command)) {
+        if (COMMANDS.contains(command.command())) {
             PingService.fetchPing(event.getJDA(), data -> {
                 Container text = PingComponent.render(data);
                 event.getChannel().sendMessageComponents(text)

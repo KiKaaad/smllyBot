@@ -31,7 +31,7 @@ public class GlobalProfileModal extends BaseCmd {
 
     public GlobalProfileModal() { super(Set.of("anketa")); }
 
-    @ButtonPrefix(prefix = "anketa")
+    @ButtonPrefix("anketa")
     public void onButton(@NotNull ButtonInteractionEvent event, String[] parts) {
         if (!Interaction.checkOwner(event, parts)) return;
 
