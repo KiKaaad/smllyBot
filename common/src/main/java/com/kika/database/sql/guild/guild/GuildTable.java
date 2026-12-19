@@ -8,7 +8,10 @@ import org.springframework.dao.DataAccessException;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
+import org.springframework.jdbc.datasource.DataSourceTransactionManager;
+import org.springframework.transaction.support.TransactionTemplate;
 
+import javax.sql.DataSource;
 import java.sql.*;
 import java.util.Arrays;
 import java.util.List;
@@ -21,45 +24,50 @@ public class GuildTable {
         Array arr = rs.getArray("prefix");
         List<String> prefix = arr != null ? Arrays.asList((String[]) arr.getArray()) : List.of();
 
+        WarnResult warnResult = WarnResult.valueOf(rs.getString("result"));
+        MuteType muteType = MuteType.valueOf(rs.getString("mute_type"));
+
         return new GuildData(
                 rs.getLong("id"),
                 rs.getString("title"),
                 rs.getBoolean("staging"),
-                rs.getString("mute_type"),
+                muteType,
                 rs.getLong("mute_role"),
                 prefix,
                 rs.getInt("warn_limit"),
-                rs.getLong("warn_role")
+                rs.getLong("role_id"),
+                rs.getBoolean("unsafe_command"),
+                rs.getLong("channel_logs"),
+                warnResult
         );
     };
 
     public static GuildData getOrCreateGuild(long id, String guildName) {
         JdbcTemplate query = DatabaseManager.getQuery();
+        TransactionTemplate tx = DatabaseManager.getTransaction();
+
         String selectSql = """
-                SELECT id, title, staging, mute_type, mute_role, prefix, warn_limit, warn_role
-                FROM guild
+                SELECT g.id, g.title, g.staging, g.mute_type, g.mute_role, g.prefix, g.unsafe_command, g.channel_logs,
+                       w.warn_limit, w.role_id, w.result
+                FROM guild g
+                LEFT JOIN warn_settings w ON w.guild_id = g.id
                 WHERE id = ?
                 """;
 
-        String insertSql = """
+        String insertGuild = """
                 INSERT INTO guild (id, title) VALUES (?, ?)
-                ON CONFLICT (id) DO UPDATE SET id = EXCLUDED.id
-                RETURNING id, title, staging, mute_type, mute_role, prefix, warn_limit, warn_role;
+                ON CONFLICT (id) DO UPDATE SET id = EXCLUDED.id;
+                """;
+        String insertWarnSettings = """
+                INSERT INTO warn_settings (guild_id) VALUES (?)
+                ON CONFLICT (guild_id) DO UPDATE SET guild_id = EXCLUDED.guild_id;
                 """;
 
-        try {
+        return tx.execute(status -> {
+            query.update(insertGuild, id, guildName);
+            query.update(insertWarnSettings, id);
             return query.queryForObject(selectSql, GUILD_MAPPER, id);
-        } catch (EmptyResultDataAccessException e) {
-            try {
-                return query.queryForObject(insertSql, GUILD_MAPPER, id, guildName);
-            } catch (Exception ex) {
-                log.error("❌ Ошибка при попытке создать гильдию ", ex);
-                return null;
-            }
-        } catch (Exception e) {
-            log.error("❌ Возникла ошибка при попытке достать гильдию: ", e);
-        }
-        return null;
+        });
     }
 
     public static void editStaging(long guildId, boolean staging) {
@@ -70,6 +78,50 @@ public class GuildTable {
             query.update(sql, staging, guildId);
         } catch (Exception e) {
             log.error("❌ Возникла ошибка при попытке обновить STAGING", e);
+        }
+    }
+
+    public static void editUnsafeCommand(long guildId, boolean unsafeCommand) {
+        JdbcTemplate query = DatabaseManager.getQuery();
+        String sql = "UPDATE guild SET unsafe_command = ? WHERE id = ?";
+
+        try {
+            query.update(sql, unsafeCommand, guildId);
+        } catch (Exception e) {
+            log.error("❌ Возникла ошибка при попытке обновить UNSAFE_COMMAND", e);
+        }
+    }
+
+    public static void editResultWarn(long guildId, WarnResult warnResult) {
+        JdbcTemplate query = DatabaseManager.getQuery();
+        String sql = "UPDATE warn_settings SET result = ? WHERE guild_id = ?";
+
+        try {
+            query.update(sql, warnResult.getValue(), guildId);
+        } catch (DataAccessException e) {
+            log.error("Возникла ошибка при попытке изменить результат варнов: ", e);
+        }
+    }
+
+    public static void editMuteType(long guildId, MuteType muteType) {
+        JdbcTemplate query = DatabaseManager.getQuery();
+        String sql = "UPDATE guild SET mute_type = ? WHERE id = ?";
+
+        try {
+            query.update(sql, muteType.getValue(), guildId);
+        } catch (DataAccessException e) {
+            log.error("Возникла ошибка при попытке изменить тип мутов: ", e);
+        }
+    }
+
+    public static void editMuteRole(long guildId, long roleId) {
+        JdbcTemplate query = DatabaseManager.getQuery();
+        String sql = "UPDATE guild SET mute_role = ? WHERE id = ?";
+
+        try {
+            query.update(sql, roleId, guildId);
+        } catch (DataAccessException e) {
+            log.error("Возникла ошибка при попытке добавить роль для мутов: ", e);
         }
     }
 

@@ -8,8 +8,11 @@ import org.jetbrains.exposed.v1.jdbc.Database
 import org.jetbrains.exposed.v1.jdbc.transactions.TransactionManager
 import org.slf4j.LoggerFactory
 import org.springframework.jdbc.core.JdbcTemplate
+import org.springframework.jdbc.datasource.DataSourceTransactionManager
+import org.springframework.transaction.support.TransactionTemplate
 import java.sql.Connection
 import java.sql.SQLException
+
 
 object DatabaseManager {
 
@@ -68,6 +71,12 @@ object DatabaseManager {
     fun getConnection(): Connection {
         val ds = dataSource ?: throw IllegalStateException("❌ Менеджер не инициализирован")
         return ds.connection
+    }
+
+    @JvmStatic
+    fun getTransaction(): TransactionTemplate {
+        val tx = TransactionTemplate(DataSourceTransactionManager(dataSource!!))
+        return tx
     }
 
     @JvmStatic
