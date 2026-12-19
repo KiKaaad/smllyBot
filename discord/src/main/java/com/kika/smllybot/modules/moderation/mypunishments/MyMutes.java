@@ -70,7 +70,7 @@ public class MyMutes extends BaseCmd {
         event.editComponents(response).useComponentsV2(true).queue();
     }
 
-    @ModalPrefix(prefix = "my_mute_list_modal")
+    @ModalPrefix("my_mute_list_modal")
     public void onModal(ModalInteractionEvent event, String[] args) {
         String[] parts = event.getModalId().split(":");
         long owner = Long.parseLong(parts[2]);

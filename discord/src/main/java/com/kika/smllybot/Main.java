@@ -98,9 +98,6 @@ public class Main implements EventListener {
                 .addEventListeners(new ReactionCounter())
                 .addEventListeners(new SelfUnban(banTable))
 
-                // Ping
-                .addEventListeners(new PrefixPing(), new SlashPing())
-
                 // Managers
                 .addEventListeners(manager)
                 .build();

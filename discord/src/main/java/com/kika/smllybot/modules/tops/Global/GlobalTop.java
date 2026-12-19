@@ -101,7 +101,7 @@ public class GlobalTop extends BaseCmd {
         event.editComponents(response).useComponentsV2(true).queue();
     }
 
-    @ModalPrefix(prefix = "gtop_modal")
+    @ModalPrefix("gtop_modal")
     public void onModal(ModalInteractionEvent event, String[] args) {
         String[] parts = event.getModalId().split(":");
         String type = parts[1];

@@ -70,7 +70,7 @@ public class MyBans extends BaseCmd {
         event.editComponents(response).useComponentsV2(true).queue();
     }
 
-    @ModalPrefix(prefix = "my_ban_list_modal")
+    @ModalPrefix("my_ban_list_modal")
     public void onModal(ModalInteractionEvent event, String[] args) {
         String[] parts = event.getModalId().split(":");
         long owner = Long.parseLong(parts[2]);

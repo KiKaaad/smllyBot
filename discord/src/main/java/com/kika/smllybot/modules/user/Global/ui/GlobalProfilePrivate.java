@@ -72,7 +72,7 @@ public class GlobalProfilePrivate extends BaseCmd {
         }
     }
 
-    @ModalPrefix(prefix = "private")
+    @ModalPrefix("private")
     public void onModal(ModalInteractionEvent event, String[] parts) {
         if (parts[1].equals("submit")) {
             long discordId = event.getUser().getIdLong();

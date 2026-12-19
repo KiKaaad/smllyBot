@@ -54,7 +54,7 @@ public class GlobalProfileModal extends BaseCmd {
         }
     }
 
-    @ModalPrefix(prefix = "anketa")
+    @ModalPrefix("anketa")
     public void onModal(ModalInteractionEvent event, String[] parts) {
         if (parts.length > 1 && parts[1].equals("submit")) {
 

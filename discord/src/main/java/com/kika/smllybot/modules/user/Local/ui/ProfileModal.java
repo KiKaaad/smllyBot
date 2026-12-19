@@ -56,7 +56,7 @@ public class ProfileModal extends BaseCmd {
         }
     }
 
-    @ModalPrefix(prefix = "profile")
+    @ModalPrefix("profile")
     public void onModal(ModalInteractionEvent event, String[] parts) {
         if (parts.length > 1 && parts[1].equals("submit")) {
 
