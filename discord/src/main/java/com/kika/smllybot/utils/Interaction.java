@@ -1,6 +1,8 @@
 package com.kika.smllybot.utils;
 
 import net.dv8tion.jda.api.events.interaction.component.ButtonInteractionEvent;
+import net.dv8tion.jda.api.events.interaction.component.EntitySelectInteractionEvent;
+import net.dv8tion.jda.api.events.interaction.component.StringSelectInteractionEvent;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.ThreadLocalRandom;
@@ -28,6 +30,30 @@ public class Interaction {
     // Последнее значение массива всегда должен быть айди
     // button:subCommand:subSubCommand:1234567890
     public static boolean checkOwner(ButtonInteractionEvent event, @NotNull String[] parts) {
+        String ownerId = parts[parts.length - 1];
+
+        if (!event.getUser().getId().equals(ownerId)) {
+            event.reply(DenyReason.getRandom())
+                    .setEphemeral(true)
+                    .queue();
+            return false;
+        }
+        return true;
+    }
+
+    public static boolean checkOwner(StringSelectInteractionEvent event, @NotNull String[] parts) {
+        String ownerId = parts[parts.length - 1];
+
+        if (!event.getUser().getId().equals(ownerId)) {
+            event.reply(DenyReason.getRandom())
+                    .setEphemeral(true)
+                    .queue();
+            return false;
+        }
+        return true;
+    }
+
+    public static boolean checkOwner(EntitySelectInteractionEvent event, @NotNull String[] parts) {
         String ownerId = parts[parts.length - 1];
 
         if (!event.getUser().getId().equals(ownerId)) {

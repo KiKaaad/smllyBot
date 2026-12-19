@@ -1,0 +1,1 @@
+ALTER TABLE guild ADD COLUMN unsafe_command BOOL NOT NULL DEFAULT false;

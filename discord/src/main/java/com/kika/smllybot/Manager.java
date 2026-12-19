@@ -42,13 +42,18 @@ import com.kika.smllybot.modules.user.Local.Citizenship;
 import com.kika.smllybot.modules.user.Local.Profile;
 import com.kika.smllybot.modules.user.Local.ui.ProfileModal;
 import com.kika.smllybot.other.BaseCmd;
-import com.kika.smllybot.utils.ParsedCommand;
-import com.kika.smllybot.utils.Interaction;
-import com.kika.smllybot.utils.PrefixUtil;
+import com.kika.smllybot.utils.*;
+import net.dv8tion.jda.api.components.actionrow.ActionRow;
+import net.dv8tion.jda.api.components.buttons.Button;
+import net.dv8tion.jda.api.components.container.Container;
+import net.dv8tion.jda.api.components.textdisplay.TextDisplay;
+import net.dv8tion.jda.api.entities.Message;
 import net.dv8tion.jda.api.events.interaction.ModalInteractionEvent;
 import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
 import net.dv8tion.jda.api.events.interaction.command.UserContextInteractionEvent;
 import net.dv8tion.jda.api.events.interaction.component.ButtonInteractionEvent;
+import net.dv8tion.jda.api.events.interaction.component.EntitySelectInteractionEvent;
+import net.dv8tion.jda.api.events.interaction.component.StringSelectInteractionEvent;
 import net.dv8tion.jda.api.events.message.MessageReceivedEvent;
 import net.dv8tion.jda.api.hooks.ListenerAdapter;
 import org.jspecify.annotations.NonNull;
@@ -57,8 +62,7 @@ import org.slf4j.LoggerFactory;
 
 import java.lang.reflect.Method;
 import java.util.*;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -70,6 +74,8 @@ public class Manager extends ListenerAdapter {
     private final Map<String, BaseCmd> unsafeCommands = new HashMap<>();
     private final Map<String, RegisteredButton> button = new HashMap<>();
     private final Map<String, RegisteredModal> modal = new HashMap<>();
+    private final Map<String, RegisteredStringSelect> stringSelect = new HashMap<>();
+    private final Map<String, RegisteredEntitySelect> entitySelect = new HashMap<>();
 
     public Manager(MuteService muteService, MuteTable muteTable,
                    BanTable banTable, BanService banService,
@@ -156,11 +162,33 @@ public class Manager extends ListenerAdapter {
             for (Method method : cmd.getClass().getDeclaredMethods()) {
                 if (method.isAnnotationPresent(ModalPrefix.class)) {
                     ModalPrefix annotation = method.getAnnotation(ModalPrefix.class);
-                    String prefix = annotation.prefix().toLowerCase();
-                    log.info("\uD83E\uDE9B Получен префикс модального окна: {}", prefix);
+                    String prefix = annotation.value().toLowerCase();
+                    log.info("📌 Получен префикс модального окна: {}", prefix);
                     method.setAccessible(true);
 
                     modal.put(prefix, new RegisteredModal(cmd, method));
+                }
+            }
+
+            for (Method method : cmd.getClass().getDeclaredMethods()) {
+                if (method.isAnnotationPresent(EntitySelectPrefix.class)) {
+                    EntitySelectPrefix annotation = method.getAnnotation(EntitySelectPrefix.class);
+                    String prefix = annotation.value().toLowerCase();
+                    log.info("📌 Получен префикс энтити-селектора окна: {}", prefix);
+                    method.setAccessible(true);
+
+                    entitySelect.put(prefix, new RegisteredEntitySelect(cmd, method));
+                }
+            }
+
+            for (Method method : cmd.getClass().getDeclaredMethods()) {
+                if (method.isAnnotationPresent(StringSelectPrefix.class)) {
+                    StringSelectPrefix annotation = method.getAnnotation(StringSelectPrefix.class);
+                    String prefix = annotation.value().toLowerCase();
+                    log.info("📌 Получен префикс текстового селектора окна: {}", prefix);
+                    method.setAccessible(true);
+
+                    stringSelect.put(prefix, new RegisteredStringSelect(cmd, method));
                 }
             }
         }
@@ -210,7 +238,21 @@ public class Manager extends ListenerAdapter {
 
         if (event.isFromGuild()) {
             guildData = GuildTable.getOrCreateGuild(
-                    event.getGuild().getIdLong(), event.getGuild().getName());
+                    event.getGuild().getIdLong(), event.getGuild().getName()
+            );
+
+            if (guildData == null) {
+                event.getMessage().replyComponents(
+                        Container.of(
+                                TextDisplay.of("# \\❌ ОЙ! Что-то КРАЙНЕ сильно пошло не так во время работы бота"),
+                                TextDisplay.of("Напишите на сервер поддержки, если проблема повторится или отправьте отчет об ошибке OwO"),
+                                ActionRow.of(
+                                        Button.link("https://discord.gg/3JSz5fEeee", "🛟 Сервер поддержки"),
+                                        Button.primary("id:undefined:author", "📤 Отправить отчет об ошибке").withDisabled(true)
+                                )
+                        )
+                ).useComponentsV2(true).delay(15, TimeUnit.SECONDS).flatMap(Message::delete).queue();
+            }
 
             List<String> guildPrefixes = guildData.getPrefix();
             List<String> base = (guildPrefixes == null || guildPrefixes.isEmpty())
@@ -230,45 +272,11 @@ public class Manager extends ListenerAdapter {
         ParsedCommand commandBody = PrefixUtil.parse(command, prefixes);
         if (commandBody == null) return;
 
-        String searchCommand = commandBody.command().trim().toLowerCase();
-        BaseCmd cmd = null;
-        String commandName = "";
+        CmdInfo cmdInfo = CmdSearch.search(commandBody, commands, unsafeCommands);
 
-        Pattern lastSpacePattern = Pattern.compile("\\s\\S*$");
-
-        while (!searchCommand.isEmpty()) {
-            if (commands.containsKey(searchCommand)) {
-                cmd = commands.get(searchCommand);
-                commandName = searchCommand;
-                break;
-            }
-
-            Matcher matcher = lastSpacePattern.matcher(searchCommand);
-            if (matcher.find()) {
-                searchCommand = searchCommand.substring(0, matcher.start());
-            } else {
-                break;
-            }
-
-            if (!commandBody.emptyPrefix()) {
-                if (unsafeCommands.containsKey(searchCommand)) {
-                    cmd = unsafeCommands.get(searchCommand);
-                    commandName = searchCommand;
-                    break;
-                }
-
-                matcher = lastSpacePattern.matcher(searchCommand);
-                if (matcher.find()) {
-                    searchCommand = searchCommand.substring(0, matcher.start());
-                } else {
-                    break;
-                }
-            }
-        }
-
-        if (cmd != null) {
-            String arg = commandBody.command().substring(commandName.length()).stripLeading().trim();
-            cmd.execute(event, command, arg);
+        if (cmdInfo.getCmd() != null) {
+            String arg = commandBody.command().substring(cmdInfo.getSearchCommand().length()).stripLeading().trim();
+            cmdInfo.getCmd().execute(event, command, arg);
         }
     }
 
@@ -287,5 +295,35 @@ public class Manager extends ListenerAdapter {
     public void onUserContextInteraction(UserContextInteractionEvent event) {
         BaseCmd cmd = commands.get(event.getName().toLowerCase());
         cmd.onUserContextInteraction(event);
+    }
+
+    @Override
+    public void onStringSelectInteraction(StringSelectInteractionEvent event) {
+        String[] parts = event.getComponentId().split(":");
+        if (!Interaction.checkOwner(event, parts)) return;
+        if (parts.length == 0) return;
+
+        String prefix = parts[0].toLowerCase();
+
+        RegisteredStringSelect handler = stringSelect.get(prefix);
+
+        if (handler != null) {
+            handler.invoke(event, parts);
+        }
+    }
+
+    @Override
+    public void onEntitySelectInteraction(EntitySelectInteractionEvent event) {
+        String[] parts = event.getComponentId().split(":");
+        if (!Interaction.checkOwner(event, parts)) return;
+        if (parts.length == 0) return;
+
+        String prefix = parts[0].toLowerCase();
+
+        RegisteredEntitySelect handler = entitySelect.get(prefix);
+
+        if (handler != null) {
+            handler.invoke(event, parts);
+        }
     }
 }
