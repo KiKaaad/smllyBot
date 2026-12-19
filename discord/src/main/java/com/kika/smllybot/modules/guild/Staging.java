@@ -70,11 +70,9 @@ public class Staging extends BaseCmd {
         String[] parts = event.getComponentId().split(":");
         long guildId = event.getGuild().getIdLong();
 
-        if (parts[1].equals("on")) {
-            GuildTable.editStaging(guildId, false);
-        } else if (parts[1].equals("off")) {
-            GuildTable.editStaging(guildId, true);
-        }
+        if (parts[1].equals("on")) GuildTable.editStaging(guildId, false);
+        else if (parts[1].equals("off")) GuildTable.editStaging(guildId, true);
+
 
         Repository repo = new Repository();
         String guildName = event.getGuild().getName();
