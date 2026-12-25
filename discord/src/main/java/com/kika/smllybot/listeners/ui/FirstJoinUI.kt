@@ -14,8 +14,7 @@ class FirstJoinUI {
 
     companion object {
         @JvmStatic
-        fun defaultHelp(avatar: String): Container {
-
+        fun defaultHelp(avatar: String, author: Long): Container {
             val header = Section.of(
                 Thumbnail.fromUrl(avatar),
                 TextDisplay.of("# Привет \\👋 Спасибо за установку бота <3"),
@@ -44,6 +43,11 @@ class FirstJoinUI {
                     Если вы нашли баг, вы можете сообщить об этом на гитхаб или в нашем дискорд-сервере поддержки
                     """.trimIndent())
             )
+            val firstSettings = Section.of(
+                Button.of(ButtonStyle.SUCCESS, "first_settings:$author", "⚙️ Настройки"),
+                TextDisplay.of("## \\🪛 Первая настройка бота"),
+                TextDisplay.of("Откройте меню настроек гильдии. Не бойтесь, если его увидят другие! Все кнопки доступны лишь тому, кто вызвал действие :3")
+            )
             val github = Section.of(
                 Button.of(ButtonStyle.LINK, "https://github.com/KiKaaad/smllyBot", "🐈‍⬛ Гитхаб"),
                 TextDisplay.of("## \\⚙️ Исходный код"),
@@ -63,6 +67,8 @@ class FirstJoinUI {
                 add(header)
                 add(info)
                 add(info1)
+                add(separator)
+                add(firstSettings)
                 add(separator)
                 add(wiki)
                 add(separator)
