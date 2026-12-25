@@ -51,7 +51,7 @@ dependencies {
     implementation("ch.qos.logback:logback-classic:1.6.4")
     implementation("ch.qos.logback:logback-core:1.6.4")
     implementation("com.google.code.gson:gson:2.14.0")
-    implementation("net.dv8tion:JDA:6.7.0")
+    implementation("net.dv8tion:JDA:6.8.0")
     implementation("club.minnced:jda-ktx:0.15.0")
     implementation(libs.org.jetbrains.kotlin.kotlin.stdlib.jdk8)
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")

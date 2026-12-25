@@ -58,7 +58,7 @@ tasks.shadowJar {
 dependencies {
     implementation(project(":common"))
     implementation("org.jetbrains.lets-plot:lets-plot-kotlin-jvm:4.15.0")
-    implementation("net.dv8tion:JDA:6.7.0")
+    implementation("net.dv8tion:JDA:6.8.0")
     implementation("club.minnced:jda-ktx:0.15.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
     implementation(libs.org.jetbrains.kotlin.kotlin.stdlib.jdk8)
