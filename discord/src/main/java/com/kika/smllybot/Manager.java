@@ -272,7 +272,13 @@ public class Manager extends ListenerAdapter {
         ParsedCommand commandBody = PrefixUtil.parse(command, prefixes);
         if (commandBody == null) return;
 
-        CmdInfo cmdInfo = CmdSearch.search(commandBody, commands, unsafeCommands);
+        CmdInfo cmdInfo;
+
+        if (commandBody.emptyPrefix() && event.isFromGuild()) {
+            guildData = GuildTable.getOrCreateGuild(event.getGuild().getIdLong(), event.getGuild().getName());
+            cmdInfo = CmdSearch.search(commandBody, commands, unsafeCommands, guildData.getUnsafeCommand());
+            System.out.println(cmdInfo);
+        } else cmdInfo = CmdSearch.search(commandBody, commands, unsafeCommands, false);
 
         if (cmdInfo.getCmd() != null) {
             String arg = commandBody.command().substring(cmdInfo.getSearchCommand().length()).stripLeading().trim();
