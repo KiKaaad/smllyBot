@@ -11,7 +11,7 @@ import java.util.Set;
 public class Farm extends BaseCmd {
 
     public Farm() {
-        super(Set.of("фарма", "ферма", "фарм", "farm", "ferma"));
+        super(Set.of("фарма", "ферма", "фарм", "farm", "ferma", "работать", "работай"));
     }
 
     @Override
