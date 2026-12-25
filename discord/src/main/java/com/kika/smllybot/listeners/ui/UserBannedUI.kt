@@ -18,7 +18,7 @@ class UserBannedUI {
         fun build(ctx: GuildBanEvent): Container {
             val banTable = BanTable(query)
             val banData: BanData = banTable.getBan(ctx.guild.idLong, ctx.user.idLong)
-            val time = TimeUtil.getTimestamp(banData.until)
+            val time = TimeUtil.getTimestamp(banData.createdAt)
             val timeRelative = if (banData.until != null) "\\⏳ **Окончится** " + TimeUtil.getTimestampRelative(banData.until) else "\\♾️ Навсегда"
 
             val header = TextDisplay.of("""
