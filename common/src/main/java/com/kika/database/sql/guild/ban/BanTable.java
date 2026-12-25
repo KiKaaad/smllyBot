@@ -49,6 +49,17 @@ public class BanTable {
         }
     }
 
+    public BanData getBan(long guildId, long discordId) {
+        String sql = """
+                SELECT * FROM ban
+                WHERE active = true
+                  AND guild_id = ?
+                  AND discord_id = ?
+                """;
+
+        return DatabaseManager.getQuery().queryForObject(sql, BAN_MAPPER, guildId, discordId);
+    }
+
     public List<BanData> getExpiredBans() {
         String sql = """
             SELECT * FROM ban

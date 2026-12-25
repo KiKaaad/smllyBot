@@ -8,7 +8,7 @@ public class UserBanned extends ListenerAdapter {
 
     public void onGuildBan(GuildBanEvent event) {
         event.getUser().openPrivateChannel().queue(
-                success -> success.sendMessageComponents(UserBannedUI.defaultHelp(event))
+                success -> success.sendMessageComponents(UserBannedUI.build(event))
                         .useComponentsV2(true).queue(),
                 error -> System.out.println("Личные сообщения пользователя закрыты(")
         );
