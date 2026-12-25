@@ -28,23 +28,27 @@ public class BanService {
 
         Guild guild = event.getGuild();
 
+        OffsetDateTime until = TimeUtil.calculateUntil(target.getDuration(), target.getUnit());
+
+        BanCreateData data = new BanCreateData(
+                guild.getIdLong(),
+                targetId,
+                moderator.getIdLong(),
+                target.getReason(),
+                until
+        );
+        banTable.createBan(data);
+
         guild.ban(target.getUser(), 0, TimeUnit.MINUTES).reason(target.getReason()).queue(
                 success -> {
-                    OffsetDateTime until = TimeUtil.calculateUntil(target.getDuration(), target.getUnit());
-
-                    BanCreateData data = new BanCreateData(
-                            guild.getIdLong(),
-                            targetId,
-                            moderator.getIdLong(),
-                            target.getReason(),
-                            until
-                    );
-                    banTable.createBan(data);
-
                     var response = BanUI.ban(targetId, moderator.getIdLong(), until, target.getReason());
 
                     event.getChannel().sendMessageComponents(response).useComponentsV2(true).queue();
-                    }, throwable -> Responser.sendTo15(event, ErrorThrow.userNotFound(String.valueOf(targetId)))
+                    },
+                throwable -> {
+                    banTable.markAsUnbanned(targetId, null, guild.getIdLong());
+                    Responser.sendTo15(event, ErrorThrow.userNotFound(String.valueOf(targetId)));
+                }
         );
 
     }
