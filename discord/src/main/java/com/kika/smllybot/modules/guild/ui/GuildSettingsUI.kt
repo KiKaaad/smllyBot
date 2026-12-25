@@ -10,7 +10,6 @@ import net.dv8tion.jda.api.components.container.ContainerChildComponent
 import net.dv8tion.jda.api.components.section.Section
 import net.dv8tion.jda.api.components.selections.EntitySelectMenu
 import net.dv8tion.jda.api.components.selections.EntitySelectMenu.SelectTarget
-import net.dv8tion.jda.api.components.selections.SelectOption
 import net.dv8tion.jda.api.components.selections.StringSelectMenu
 import net.dv8tion.jda.api.components.separator.Separator
 import net.dv8tion.jda.api.components.textdisplay.TextDisplay
@@ -20,15 +19,16 @@ import net.dv8tion.jda.api.components.label.Label
 import net.dv8tion.jda.api.components.radiogroup.RadioGroup
 import net.dv8tion.jda.api.components.textinput.TextInput
 import net.dv8tion.jda.api.components.textinput.TextInputStyle
+import net.dv8tion.jda.api.entities.Guild
 
-class GuildSettingsUI() {
+class GuildSettingsUI {
 
     companion object {
         @JvmStatic
         val separator = Separator.createDivider(Separator.Spacing.SMALL)
 
         @JvmStatic
-        fun build(authorId: Long, guild: GuildData): Container {
+        fun build(authorId: Long, guild: GuildData, guildDiscord: Guild): Container {
             val components: MutableList<ContainerChildComponent?> = ArrayList(10)
 
             val header = TextDisplay.of("# \\⚙️ Настройки гильдии")
@@ -44,7 +44,7 @@ class GuildSettingsUI() {
                     .build()
             )
 
-            val unsafeButton: Button = if (guild.unsafeCommand) Button.success("guild_settings:unsafe_command:on:$authorId", "✅")
+            val unsafeButton = if (guild.unsafeCommand) Button.success("guild_settings:unsafe_command:on:$authorId", "✅")
             else Button.danger("guild_settings:unsafe_command:off:$authorId", "❌")
             val unsafeCommands = Section.of(
                 unsafeButton,
@@ -52,11 +52,11 @@ class GuildSettingsUI() {
                 TextDisplay.of("Небезопасными считаются те, что могут потенциально нанести вред гильдии, например случайно забанить участника или очистить множество сообщений"),
             )
 
-            val stagingButton: Button = if (guild.staging) Button.success("guild_settings:staging:on:$authorId", "✅")
+            val stagingButton = if (guild.staging) Button.success("guild_settings:staging:on:$authorId", "✅")
             else Button.danger("guild_settings:staging:off:$authorId", "❌")
             val staging = Section.of(
                 stagingButton,
-                TextDisplay.of("## \\🏓 Ранний доступ"),
+                TextDisplay.of("## \\🆕 Ранний доступ"),
                 TextDisplay.of("Ранний доступ позволяет включить нестабильные и новые команды для гильдии. Потенциально могут содержать ошибки, в том числе **критические**")
             )
 
@@ -76,7 +76,7 @@ class GuildSettingsUI() {
                 Button.danger("guild_settings:remove_prefixes:$authorId", "🧹 Очистить префиксы")
             )
 
-            val muteButton: Button = if (guild.muteType == MuteType.TIMEOUT) Button.primary("guild_settings:timeout:$authorId", "🔇 Тайм-аут")
+            val muteButton = if (guild.muteType == MuteType.TIMEOUT) Button.primary("guild_settings:timeout:$authorId", "🔇 Тайм-аут")
             else Button.primary("guild_settings:role:$authorId", "👔 Роль")
             val muteType = Section.of(
                 muteButton,
@@ -84,6 +84,19 @@ class GuildSettingsUI() {
                 TextDisplay.of("**Тайм-аут** – это встроенная система мутов от дискорда. Мутит везде и максимум до 28 дней (1 месяца)"),
                 TextDisplay.of("**Роль** – система мутов бота, позволяет мутить на неограниченное время и настраивать, какие каналы / категории не будут подпадать под муты")
             )
+
+            val channelDefaults: List<EntitySelectMenu.DefaultValue> = guild.muteExceptionChannel!!
+                .filter { guildDiscord.getGuildChannelById(it) != null}
+                .map { EntitySelectMenu.DefaultValue.channel(it) }
+
+            val muteRoleException = ActionRow.of(
+                EntitySelectMenu.create("role_exception:$authorId", SelectTarget.CHANNEL)
+                    .setPlaceholder("🚭 Выберите каналы-исключения для мутов")
+                    .setDefaultValues(channelDefaults)
+                    .setRequiredRange(0, 25)
+                    .build()
+            )
+
             val warnHeader = Section.of(
                 Button.secondary("guild_settings:warn:$authorId", "⚙️"),
                 TextDisplay.of("## \\⚠️ Исход для варнов"),
@@ -114,6 +127,7 @@ class GuildSettingsUI() {
             components.add(header)
             components.add(separatorLarge)
             components.add(muteType)
+            if (guild.muteType == MuteType.ROLE) components.add(muteRoleException)
             components.add(separator)
             components.add(customPrefix)
             if (!guild.prefix.isNullOrEmpty()) components.add(removePrefixes)
@@ -136,15 +150,15 @@ class GuildSettingsUI() {
         fun buildWarnModal(): Modal {
             return Modal.create("warn", "⚠️ Исход для варнов")
                 .addComponents(
-                    Label.of("📝 Причина для исхода",
-                        TextInput.create("textn", TextInputStyle.PARAGRAPH)
+                    Label.of("📝 Причина для исхода", "Эта причина будет отправлена пользователю в личные сообщения",
+                        TextInput.create("reason", TextInputStyle.PARAGRAPH)
                             .setPlaceholder("Получил 3 варна")
                             .setRequiredRange(0, 1000)
                             .setRequired(false)
                             .build()
                     ),
                     Label.of("📶 Лимит предупреждений",
-                        TextInput.create("asdfasdf", TextInputStyle.SHORT)
+                        TextInput.create("warn_limit", TextInputStyle.SHORT)
                             .setPlaceholder("3... Указывайте число")
                             .setRequiredRange(0, 16)
                             .setRequired(true)
@@ -152,7 +166,7 @@ class GuildSettingsUI() {
                     ),
                     Label.of(
                         "🕐 Срок наказания",
-                        TextInput.create("asdf", TextInputStyle.SHORT)
+                        TextInput.create("time", TextInputStyle.SHORT)
                             .setPlaceholder("20... Указывайте число")
                             .setRequiredRange(0, 16)
                             .setRequired(false)

@@ -11,8 +11,9 @@ data class GuildData(
     val muteRole: Long?,
     val prefix: List<String>?,
     val warnLimit: Int,
-    val warnRole: Long,
+    val warnRole: Long?,
     val unsafeCommand: Boolean,
-    val channelLogs: Long,
-    val warnResult: WarnResult
+    val channelLogs: Long?,
+    val warnResult: WarnResult,
+    val muteExceptionChannel: List<Long>?
 )

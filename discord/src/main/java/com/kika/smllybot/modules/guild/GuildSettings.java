@@ -5,12 +5,11 @@ import com.kika.database.sql.guild.guild.MuteType;
 import com.kika.database.sql.guild.guild.WarnResult;
 import com.kika.database.sql.guild.guild.dto.GuildData;
 import com.kika.smllybot.annotations.ButtonPrefix;
+import com.kika.smllybot.annotations.EntitySelectPrefix;
 import com.kika.smllybot.annotations.ModalPrefix;
 import com.kika.smllybot.annotations.StringSelectPrefix;
 import com.kika.smllybot.modules.guild.ui.GuildSettingsUI;
-import com.kika.smllybot.modules.moderation.mute.Mute;
 import com.kika.smllybot.other.BaseCmd;
-import jdk.jshell.EvalException;
 import net.dv8tion.jda.api.Permission;
 import net.dv8tion.jda.api.components.container.Container;
 import net.dv8tion.jda.api.entities.Guild;
@@ -20,6 +19,7 @@ import net.dv8tion.jda.api.entities.channel.attribute.IPermissionContainer;
 import net.dv8tion.jda.api.entities.channel.middleman.GuildChannel;
 import net.dv8tion.jda.api.events.interaction.ModalInteractionEvent;
 import net.dv8tion.jda.api.events.interaction.component.ButtonInteractionEvent;
+import net.dv8tion.jda.api.events.interaction.component.EntitySelectInteractionEvent;
 import net.dv8tion.jda.api.events.interaction.component.StringSelectInteractionEvent;
 import net.dv8tion.jda.api.events.message.MessageReceivedEvent;
 import net.dv8tion.jda.api.modals.Modal;
@@ -48,7 +48,7 @@ public class GuildSettings extends BaseCmd {
 
         GuildData guildData = GuildTable.getOrCreateGuild(guildId, guildTitle);
 
-        Container response = GuildSettingsUI.build(authorId, guildData);
+        Container response = GuildSettingsUI.build(authorId, guildData, event.getGuild());
         event.getChannel().sendMessageComponents(response).useComponentsV2(true).queue();
     }
 
@@ -58,14 +58,14 @@ public class GuildSettings extends BaseCmd {
         String guildTitle = event.getGuild().getName();
         long guildId = event.getGuild().getIdLong();
 
-        GuildData guildData = GuildTable.getOrCreateGuild(guildId, guildTitle);;
+        GuildData guildData = GuildTable.getOrCreateGuild(guildId, guildTitle);
 
         if (parts[1].equals("role")) {
             GuildTable.editMuteType(guildId, MuteType.TIMEOUT);
 
             guildData = GuildTable.getOrCreateGuild(guildId, guildTitle);
 
-            Container response = GuildSettingsUI.build(authorId, guildData);
+            Container response = GuildSettingsUI.build(authorId, guildData, event.getGuild());
 
             event.editComponents(response).useComponentsV2(true).queue();
         } else if (parts[1].equals("timeout")) {
@@ -104,7 +104,7 @@ public class GuildSettings extends BaseCmd {
             }
 
             guildData = GuildTable.getOrCreateGuild(guildId, guildTitle);
-            Container response = GuildSettingsUI.build(authorId, guildData);
+            Container response = GuildSettingsUI.build(authorId, guildData, event.getGuild());
 
             event.editComponents(response).useComponentsV2(true).queue();
         }
@@ -113,7 +113,7 @@ public class GuildSettings extends BaseCmd {
             GuildTable.deletePrefix(guildId);
 
             guildData = GuildTable.getOrCreateGuild(guildId, guildTitle);
-            Container response = GuildSettingsUI.build(authorId, guildData);
+            Container response = GuildSettingsUI.build(authorId, guildData, event.getGuild());
 
             event.editComponents(response).useComponentsV2(true).queue();
         }
@@ -124,7 +124,7 @@ public class GuildSettings extends BaseCmd {
 
             guildData = GuildTable.getOrCreateGuild(guildId, guildTitle);
 
-            Container response = GuildSettingsUI.build(authorId, guildData);
+            Container response = GuildSettingsUI.build(authorId, guildData, event.getGuild());
             event.editComponents(response).useComponentsV2(true).queue();
         }
         // ВКЛ / ВЫКЛ: Режим раннего доступа
@@ -134,7 +134,7 @@ public class GuildSettings extends BaseCmd {
 
             guildData = GuildTable.getOrCreateGuild(guildId, guildTitle);
 
-            Container response = GuildSettingsUI.build(authorId, guildData);
+            Container response = GuildSettingsUI.build(authorId, guildData, event.getGuild());
             event.editComponents(response).useComponentsV2(true).queue();
         }
         if (parts[1].equals("warn")) {
@@ -167,7 +167,7 @@ public class GuildSettings extends BaseCmd {
 
                 guildData = GuildTable.getOrCreateGuild(guildId, guildTitle);
 
-                response = GuildSettingsUI.build(authorId, guildData);
+                response = GuildSettingsUI.build(authorId, guildData, event.getGuild());
                 response(event, response);
             }
             case "mute" -> {
@@ -175,7 +175,7 @@ public class GuildSettings extends BaseCmd {
 
                 guildData = GuildTable.getOrCreateGuild(guildId, guildTitle);
 
-                response = GuildSettingsUI.build(authorId, guildData);
+                response = GuildSettingsUI.build(authorId, guildData, event.getGuild());
                 response(event, response);
             }
             case "kick" -> {
@@ -183,7 +183,7 @@ public class GuildSettings extends BaseCmd {
 
                 guildData = GuildTable.getOrCreateGuild(guildId, guildTitle);
 
-                response = GuildSettingsUI.build(authorId, guildData);
+                response = GuildSettingsUI.build(authorId, guildData, event.getGuild());
                 response(event, response);
             }
             case "role" -> {
@@ -191,7 +191,7 @@ public class GuildSettings extends BaseCmd {
 
                 guildData = GuildTable.getOrCreateGuild(guildId, guildTitle);
 
-                response = GuildSettingsUI.build(authorId, guildData);
+                response = GuildSettingsUI.build(authorId, guildData, event.getGuild());
                 response(event, response);
             }
             case "empty" -> {
@@ -199,7 +199,7 @@ public class GuildSettings extends BaseCmd {
 
                 guildData = GuildTable.getOrCreateGuild(guildId, guildTitle);
 
-                response = GuildSettingsUI.build(authorId, guildData);
+                response = GuildSettingsUI.build(authorId, guildData, event.getGuild());
                 response(event, response);
             }
         }
@@ -218,14 +218,90 @@ public class GuildSettings extends BaseCmd {
             List<String> splitPrefixes = Arrays.stream(prefixes.split(","))
                     .map(String::strip)
                     .distinct()
-                    .collect(Collectors.toList());
+                    .toList();
 
             GuildTable.editPrefix(guildId, splitPrefixes);
         }
 
         GuildData guildData = GuildTable.getOrCreateGuild(guildId, guildTitle);
 
-        Container response = GuildSettingsUI.build(authorId, guildData);
+        Container response = GuildSettingsUI.build(authorId, guildData, event.getGuild());
+
+        event.editComponents(response).useComponentsV2(true).queue();
+    }
+
+    @EntitySelectPrefix("role_exception")
+    public void onEntitySelectInteraction(EntitySelectInteractionEvent event, String[] args) {
+        Guild guild = event.getGuild();
+        long guildId = event.getGuild().getIdLong();
+        String guildTitle = event.getGuild().getName();
+        long authorId = event.getUser().getIdLong();
+
+        GuildData guildData = GuildTable.getOrCreateGuild(guildId, guildTitle);
+
+        Role muteRole = guild.getRoleById(guildData.getMuteRole());
+
+        List<Long> exceptionChannelOld = guildData.getMuteExceptionChannel();
+
+        List<Long> exceptionChannel = event.getInteraction().getMentions().getChannels().stream()
+                .map(GuildChannel::getIdLong)
+                .toList();
+
+        List<Long> diffExceptionChannel = exceptionChannelOld.stream()
+                .filter(it -> !exceptionChannel.contains(it))
+                .toList();
+
+        GuildTable.editMuteException(guildId, exceptionChannel);
+
+        guildData = GuildTable.getOrCreateGuild(guildId, guildTitle);
+
+        List<GuildChannel> guildChannels = guildData.getMuteExceptionChannel().stream()
+                .filter(it -> guild.getGuildChannelById(it) != null)
+                .map(guild::getGuildChannelById)
+                .toList();
+
+        EnumSet<Permission> deny = EnumSet.of(
+                Permission.MESSAGE_SEND,
+                Permission.MESSAGE_SEND_IN_THREADS,
+                Permission.CREATE_PUBLIC_THREADS,
+                Permission.MESSAGE_ADD_REACTION,
+                Permission.VOICE_SPEAK
+        );
+
+        List<RestAction<PermissionOverride>> permsOverride = new ArrayList<>();
+
+        if (!diffExceptionChannel.isEmpty()) {
+            for (GuildChannel channel : diffExceptionChannel.stream().map(guild::getGuildChannelById).toList()) {
+                if (channel instanceof IPermissionContainer container) {
+                    permsOverride.add(container.upsertPermissionOverride(muteRole).deny(deny));
+                }
+            }
+        }
+
+        List<RestAction<Void>> actions = new ArrayList<>();
+
+        for (GuildChannel channel : guildChannels) {
+            if (channel instanceof IPermissionContainer container) {
+                var override = container.getPermissionOverride(muteRole);
+                if (override != null) actions.add(override.delete());
+            }
+        }
+
+        if (!permsOverride.isEmpty()) {
+            RestAction.allOf(permsOverride).queue(
+                    done -> log.info("✅ Права переопределены под мут в {} каналах", done.size()),
+                    error -> log.error("❌ Не удалось переопределить права под мут", error)
+            );
+        }
+
+        if (!actions.isEmpty()) {
+            RestAction.allOf(actions).queue(
+                    done -> log.info("✅ Права роли мута очищены в {} каналах", done.size()),
+                    error -> log.error("❌ Не удалось очистить права роли мута", error)
+            );
+        }
+
+        Container response = GuildSettingsUI.build(authorId, guildData, event.getGuild());
 
         event.editComponents(response).useComponentsV2(true).queue();
     }

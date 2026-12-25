@@ -96,6 +96,8 @@ public class Main implements EventListener {
                 .addEventListeners(new NameSave())
                 .addEventListeners(new MessageCounter())
                 .addEventListeners(new ReactionCounter())
+                .addEventListeners(new ChannelCreated())
+
                 .addEventListeners(new SelfUnban(banTable))
 
                 // Managers

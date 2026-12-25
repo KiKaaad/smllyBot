@@ -23,6 +23,8 @@ public class GuildTable {
     private static final RowMapper<GuildData> GUILD_MAPPER = (rs, rowNum) -> {
         Array arr = rs.getArray("prefix");
         List<String> prefix = arr != null ? Arrays.asList((String[]) arr.getArray()) : List.of();
+        Array channel = rs.getArray("channel");
+        List<Long> channels = channel != null ? Arrays.asList((Long[]) channel.getArray()) : List.of();
 
         WarnResult warnResult = WarnResult.valueOf(rs.getString("result"));
         MuteType muteType = MuteType.valueOf(rs.getString("mute_type"));
@@ -38,7 +40,8 @@ public class GuildTable {
                 rs.getLong("role_id"),
                 rs.getBoolean("unsafe_command"),
                 rs.getLong("channel_logs"),
-                warnResult
+                warnResult,
+                channels
         );
     };
 
@@ -48,9 +51,10 @@ public class GuildTable {
 
         String selectSql = """
                 SELECT g.id, g.title, g.staging, g.mute_type, g.mute_role, g.prefix, g.unsafe_command, g.channel_logs,
-                       w.warn_limit, w.role_id, w.result
+                       w.warn_limit, w.role_id, w.result, m.channel
                 FROM guild g
                 LEFT JOIN warn_settings w ON w.guild_id = g.id
+                LEFT JOIN mute_exception m ON m.guild_id = g.id
                 WHERE id = ?
                 """;
 
@@ -62,10 +66,15 @@ public class GuildTable {
                 INSERT INTO warn_settings (guild_id) VALUES (?)
                 ON CONFLICT (guild_id) DO UPDATE SET guild_id = EXCLUDED.guild_id;
                 """;
+        String insertExceptionChannels = """
+                INSERT INTO mute_exception (guild_id) VALUES (?)
+                ON CONFLICT (guild_id) DO UPDATE SET guild_id = EXCLUDED.guild_id;
+                """;
 
         return tx.execute(status -> {
             query.update(insertGuild, id, guildName);
             query.update(insertWarnSettings, id);
+            query.update(insertExceptionChannels, id);
             return query.queryForObject(selectSql, GUILD_MAPPER, id);
         });
     }
@@ -141,6 +150,26 @@ public class GuildTable {
             });
         } catch (DataAccessException e) {
             log.error("❌ Возникла ошибка при попытке обновить префиксы гильдии {}", guildId, e);
+            throw e;
+        }
+    }
+
+    public static void editMuteException(long guildId, List<Long> channel) {
+        JdbcTemplate query = DatabaseManager.getQuery();
+        String sql = """
+            INSERT INTO mute_exception (guild_id, channel) VALUES (?, ?)
+            ON CONFLICT (guild_id) DO UPDATE SET channel = EXCLUDED.channel
+            """;
+
+        try {
+            query.update(con -> {
+                PreparedStatement ps = con.prepareStatement(sql);
+                ps.setLong(1, guildId);
+                ps.setArray(2, con.createArrayOf("bigint", channel.toArray(new Long[0])));
+                return ps;
+            });
+        } catch (DataAccessException e) {
+            log.error("❌ Возникла ошибка при попытке обновить каналы-исключения гильдии {}", guildId, e);
             throw e;
         }
     }
