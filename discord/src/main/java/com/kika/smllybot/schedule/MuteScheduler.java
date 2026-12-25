@@ -1,10 +1,14 @@
 package com.kika.smllybot.schedule;
 
+import com.kika.database.sql.guild.guild.GuildTable;
+import com.kika.database.sql.guild.guild.MuteType;
+import com.kika.database.sql.guild.guild.dto.GuildData;
 import com.kika.database.sql.guild.mute.MuteTable;
 import com.kika.database.sql.guild.mute.dto.MuteData;
 import net.dv8tion.jda.api.JDA;
 import net.dv8tion.jda.api.entities.Guild;
 import net.dv8tion.jda.api.entities.Member;
+import net.dv8tion.jda.api.entities.Role;
 import org.jetbrains.annotations.UnknownNullability;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -36,13 +40,18 @@ public class MuteScheduler {
 
             for (MuteData mute : expiredMutes) {
                 Guild guild = jda.getGuildById(mute.getGuildId());
+                GuildData guildData = GuildTable.getOrCreateGuild(guild.getIdLong(), guild.getName());
+                Role role;
+                if (guildData.getMuteRole() != null) role = guild.getRoleById(guildData.getMuteRole());
+                else role = null;
+
                 if (guild == null) {
                     muteTable.markAsUnmuted(mute.getDiscordId(), null, mute.getGuildId());
                     break;
                 }
 
                 guild.retrieveMemberById(mute.getDiscordId()).queue(
-                        member -> processUnmute(guild, member, mute),
+                        member -> processUnmute(guild, member, mute, role),
                         throwable -> {
                             log.warn("🟡 Пользователь помечен размученным, хотя размутить в гильдии его не получилось");
                             muteTable.markAsUnmuted(mute.getDiscordId(), null, mute.getGuildId());
@@ -54,14 +63,18 @@ public class MuteScheduler {
         }
     }
 
-    private void processUnmute(Guild guild, Member member, @UnknownNullability MuteData mute) {
-        if ("TIMEOUT".equalsIgnoreCase(mute.getMuteType())) {
+    private void processUnmute(Guild guild, Member member, @UnknownNullability MuteData mute, Role role) {
+        if (mute.getMuteType() == MuteType.TIMEOUT) {
             guild.removeTimeout(member)
                     .reason("⏳ Истекло время мута")
                     .queue(
                             success -> muteTable.markAsUnmuted(mute.getId(), null, mute.getGuildId()),
                             error -> muteTable.markAsUnmuted(mute.getId(), null, mute.getGuildId())
                     );
+        }
+        if (mute.getMuteType() == MuteType.ROLE) {
+            guild.removeRoleFromMember(member, role).reason("⏳ Истекло время мута").queue();
+            muteTable.markAsUnmuted(mute.getId(), null, mute.getGuildId());
         }
     }
 }

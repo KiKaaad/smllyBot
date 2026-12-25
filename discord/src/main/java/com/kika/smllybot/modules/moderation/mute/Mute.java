@@ -1,15 +1,16 @@
 package com.kika.smllybot.modules.moderation.mute;
 
 import com.kika.database.sql.guild.guild.GuildTable;
+import com.kika.database.sql.guild.guild.MuteType;
 import com.kika.database.sql.guild.guild.dto.GuildData;
 import com.kika.smllybot.annotations.UnsafeCommand;
 import com.kika.smllybot.handler.ErrorThrow;
 import com.kika.smllybot.modules.moderation.TargetUser;
 import com.kika.smllybot.modules.moderation.Typification;
 import com.kika.smllybot.other.BaseCmd;
+import com.kika.smllybot.utils.CmdResponse;
 import com.kika.smllybot.utils.Responser;
 import net.dv8tion.jda.api.Permission;
-import net.dv8tion.jda.api.components.container.Container;
 import net.dv8tion.jda.api.entities.Guild;
 import net.dv8tion.jda.api.entities.Member;
 import net.dv8tion.jda.api.entities.UserSnowflake;
@@ -59,7 +60,14 @@ public class Mute extends BaseCmd {
         Typification typification = new Typification();
         TargetUser targetUser = typification.find(event, args);
 
-        muteService.mute(event.getGuild(), moderator, targetUser)
+        if (guildData.getMuteType() == MuteType.ROLE) {
+            CmdResponse response = muteService.role(guild, guildData, moderator, targetUser);
+
+            event.getChannel().sendMessageComponents(response.containers()).useComponentsV2(true).queue();
+            return;
+        }
+
+        muteService.timeout(event.getGuild(), moderator, targetUser)
                 .thenAccept(response -> {
                     event.getChannel().sendMessageComponents(response.containers()).useComponentsV2(true).queue(
                             hook -> {
@@ -70,7 +78,6 @@ public class Mute extends BaseCmd {
 
     public void onSlashCommandInteraction(SlashCommandInteractionEvent event) {
         if (event.getName().equals("мут")) {
-            event.deferReply().queue();
             Member moderator = event.getMember();
 
             UserSnowflake user = event.getOptionsByName("юзер").getFirst().getAsUser();
@@ -81,7 +88,17 @@ public class Mute extends BaseCmd {
 
             TargetUser targetUser = new TargetUser(user, duration, unit, reason);
 
-            muteService.mute(event.getGuild(), moderator, targetUser)
+            GuildData guildData = GuildTable.getOrCreateGuild(event.getGuild().getIdLong(), event.getGuild().getName());
+            Guild guild = event.getGuild();
+
+            if (guildData.getMuteType() == MuteType.ROLE) {
+                CmdResponse response = muteService.role(guild, guildData, moderator, targetUser);
+
+                event.getChannel().sendMessageComponents(response.containers()).useComponentsV2(true).queue();
+                return;
+            }
+
+            muteService.timeout(event.getGuild(), moderator, targetUser)
                     .thenAccept(response -> event.getHook()
                             .sendMessageComponents(response.containers())
                             .useComponentsV2(true)

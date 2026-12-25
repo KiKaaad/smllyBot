@@ -39,7 +39,7 @@ public class MuteTable {
         try {
             query.update(
                     sql,
-                    data.getMuteType(),
+                    data.getMuteType().getValue(),
                     data.getGuildId(),
                     data.getDiscordId(),
                     data.getByDiscordId(),
